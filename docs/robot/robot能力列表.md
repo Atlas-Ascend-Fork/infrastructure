@@ -9,17 +9,15 @@
 | **交互闭环管理 (Issue)** | 等待回复预警 | Issue 带有 wait-feedback 标签且处于 Open 状态，负责人已回复但提单人超过 7 天未回复。 | 发布预警评论，提醒用户提供进一步信息，否则将暂时关闭 Issue。 | wait-feedback  |
 | **交互闭环管理 (Issue)** | 回复自动消标 | Issue 带有 wait-feedback 标签且处于 Open 状态，监测到提单人（Author）发布了最新回复。 | 自动移除 wait-feedback标签 | 移除 wait-feedback |
 | **交互闭环管理 (Issue)** | 超期自动关闭 | 在发送预警评论后，若提单人继续保持沉默超过 14 天。 | 发布结项评论并自动关闭（Close）Issue。 | closed |
-| **CLA 签署检查 (PR)** | 强制检查 CLA | 用户评论 `/check-cla` | 重新检查提交者 CLA 状态，根据结果添加 `ascend-cla/yes` 或 `ascend-cla/no` 标签。 | `ascend-cla/yes`, `ascend-cla/no` |
-| **CLA 签署检查 (PR)** | 取消 CLA 标签 | 仓库管理员评论 `/cla cancel` | 强制删除 `ascend-cla/yes` 标签。 | 移除 `ascend-cla/yes` |
-| **持续集成 (CI) (PR)** | 触发流水线 | 用户评论 `compile` | 触发 CodeArts 编译流水线，成功打 `ci-pipeline-passed`，失败打 `ci-pipeline-failed`。 | `ci-pipeline-passed`, `ci-pipeline-failed` |
-| **持续集成 (CI) (PR)** | 前冒烟测试 | 用户评论 `system-test` | 针对 MindIE-SD 仓库触发前冒烟，成功打 `st-success`，失败打 `st-fail`。 | `st-success`, `st-fail` |
-| **持续集成 (CI) (PR)** | 获取构建日志 | 用户评论 `get-log` | 针对 PTA 相关仓库获取构建状态，成功打 `ci-pipeline-passed`，失败打 `ci-pipeline-failed` 并提供日志。 | `ci-pipeline-passed`, `ci-pipeline-failed` |
-| **持续集成 (CI) (PR)** | 重试流水线 | 用户评论 `retry` | 针对 PTA 相关仓库重试失败的流水线。 | `ci-pipeline-failed` |
-| **持续集成 (CI) (PR)** | 停止流水线 | 用户评论 `stop` | 针对 PTA 相关仓库停止已触发的流水线，打 `ci-pipeline-failed` 标签。 | `ci-pipeline-failed` |
+| **CLA 签署检查 (PR)** | 强制检查 CLA | 用户评论 `/check-cla` | 重新检查提交者 CLA 状态，根据结果添加 `cann-cla/yes` 或 `cann-cla/no` 标签。 | `cann-cla/yes`, `cann-cla/no` |
+| **CLA 签署检查 (PR)** | 取消 CLA 标签 | 仓库管理员评论 `/cla cancel` | 强制删除 `cann-cla/yes` 标签。 | 移除 `cann-cla/yes` |
+| **持续集成 (CI) (PR)** | 触发流水线 | 用户评论 `/compile` | 触发 CodeArts 编译流水线，成功打 `ci-pipeline-passed`，失败打 `ci-pipeline-failed`。 | `ci-pipeline-passed`, `ci-pipeline-failed` |
 | **代码评审与合并 (PR)** | 评审通过/取消 | 用户评论 `/lgtm` 或 `/lgtm cancel` | 为 PR 添加或移除 `lgtm` 标签，代表代码已评审。 | `lgtm` |
 | **代码评审与合并 (PR)** | 同意合并/取消 | 用户评论 `/approve` 或 `/approve cancel` | 为 PR 添加或移除 `approved` 标签，代表合入同意。 | `approved` |
 | **代码评审与合并 (PR)** | 检查并合并 PR | 用户评论 `/check-pr` | 检查 PR 标签是否满足条件，若满足则执行合并。 | 合并 PR |
+| **代码评审与合并 (PR)** | 单个 PR 选择合并方式 | 仓库所属 SIG 的 maintainer 评论 `/merge-method merge\|squash\|rebase\|cancel` | merge：普通合并并保留原始提交历史；squash：压缩为单个提交；rebase：变基合并；cancel：移除全部合并方式标签并回落默认合并方式。未使用该命令时默认采用 squash 合并方式；若仓库单独配置了默认合并方式，则以仓库配置为准。不绕过任何审批/CI/CLA 门禁。 | `merge/merge`, `merge/squash`, `merge/rebase` |
 | **代码评审与合并 (PR)** | 守护者审核 | 用户评论 `/merge` | 为 PR 添加 `keeper_approved` 标签。 | `keeper_approved` |
+| **代码评审与合并 (PR)** | 阻止 PR 合入 | 仓库所属 SIG 的 committer/reviewer（或仓库级 entry committer/reviewer）评论 `/reject` | 机器人拒绝合入该 PR，并评论列出发起 `/reject` 的成员，提示与其沟通确认问题是否解决，同时要求这些成员在确认后追加 `/lgtm` 或 `/approve` 解除阻止。 | 阻止合入 |
 | **通用标签管理 (Issue/PR)** | 标签增删 | 用户评论 `/kind`, `/priority`, `/sig` 等指令 | 为 Issue 或 PR 添加/移除对应的分类、优先级或 SIG 标签。 | `kind/**`, `priority/**`, `sig/**` |
 | **通用标签管理 (Issue/PR)** | 标签增删 | 用户评论 `/label add **`, `/label remove **`等指令 | 为 Issue 或 PR 添加/移除对应的指定标签。 | `/label add bug` 添加 `bug` 标签, `/label remove bug` 移除 `bug` 标签 |
 | **负责人管理 (Issue)** | 指派/取消负责人 | 用户评论 `/assign` 或 `/unassign` | 为 Issue 指派或取消负责人。 | 指派状态 |

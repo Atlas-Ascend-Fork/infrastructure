@@ -17,7 +17,9 @@ CANN社区中所有项目均由Bot维护，这意味着开发人员可以在每�
 | /approve | /approve | Pull Request | 添加用于代表maintainer或committer同意合并的标签 approved, 默认采取squash合并方式来合并PR。 | 仓库所属SIG的maintainer/committer；组织级治理PR按对应治理文档执行 | 所有仓库 |
 | /approve cancel | /approve cancel | Pull Request | 移除用于代表maintainer或committer同意合并的标签 approved。 | 仓库所属SIG的maintainer/committer；组织级治理PR按对应治理文档执行 | 所有仓库 |
 | /check-pr | /check-pr | Pull Request | 检查Pull Request中的标签是否满足条件，如果满足条件，则合并Pull Request。 | 任何人都可以在Pull Request上触发此命令 | 所有仓库 |
+| /merge-method merge\|squash\|rebase\|cancel | /merge-method merge <br> /merge-method squash <br> /merge-method rebase <br> /merge-method cancel | Pull Request | 由仓库Maintainer为单个Pull Request选择合并方式：merge（普通合并，保留原始提交历史）、squash（压缩为单个提交）、rebase（变基合并）、cancel（移除全部合并方式标签，恢复默认合并方式）。未使用该命令时，Pull Request默认采用squash合并方式；若仓库单独配置了默认合并方式，则以仓库配置的默认合并方式为准。该命令不会绕过任何审批/CI/CLA门禁。 | 仓库所属SIG组的maintainer | 所有仓库 |
 | /merge | /merge | Pull Request | 添加用于代表branch_keeper同意合并的标签 keeper_approved。 | 仓库对应分支的branch_keeper | 所有仓库 |
+| /reject | /reject | Pull Request | 阻止该Pull Request合入。仓库所属SIG组的committer/reviewer（或仓库级entry committer/reviewer）评论/reject后，机器人会阻止该PR合入，并评论列出发起/reject的成员，提示与其沟通确认问题是否已解决，同时要求这些成员在确认后追加/lgtm或/approve以解除阻止（无需其他命令）。 | 仓库所属SIG组的committer/reviewer或仓库级entry committer/reviewer | 所有仓库 |
 | /kind ** | /kind bug, **可接受大小写字母、数字、中划线、下划线，对于下面的规则通用** | Pull Request <br> Issue | 添加标签 kind/bug。 | 仓库管理员可以直接添加；其他人可以使用评论添加标签，如kind/AI，前提是仓库中必须存在此标签，否则添加不上 | 所有仓库 |
 | /remove-kind ** | /remove-kind bug | Pull Request <br> Issue | 移除标签 kind/bug。 | 所有人 | 所有仓库 |
 | /priority ** | /priority high | Pull Request <br> Issue | 添加标签 priority/high。 | 仓库管理员可以直接添加；其他人可以使用评论添加标签，如kind/AI，前提是仓库中必须存在此标签，否则添加不上 | 所有仓库 |
