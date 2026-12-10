@@ -12,6 +12,8 @@ CANNBot 是一个跑在终端里的 AI 编程助手启动器：启动后可以�
 - [会话与分组](sessions-and-groups.md)：新建与切换会话、分组管理、调整工作目录。
 - [命令与快捷键](commands-and-shortcuts.md)：全部斜杠命令与按键速查。
 - [数据目录与升级](data-and-upgrade.md)：数据存放位置、升级、备份与清理。
+- [更新日志](changelog.md)：按版本汇总的新功能与修复。
+- [旧用户升级：重新登录并直接使用 cannbot-cli](legacy-users-relogin.md)：升级后内置智能体认证方式的变化，以及如何重新登录、直接使用 `cannbot-cli`。
 - [常见问题与排障](troubleshooting.md)：按症状排查启动、登录与会话问题。
 
 ## 先记住三件事

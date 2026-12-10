@@ -4,13 +4,36 @@
 
 ## 启动失败
 
-提示缺少当前平台的运行文件，或提示内置 `cannbot-cli` 不可用时，通常是安装不完整：
+启动失败时先看提示属于哪一类：
+
+- 提示“缺少当前平台的运行时包”：说明当前变体的 TUI 子包 `@cannbot-release/<suffix>` 没装上，通常是安装不完整或使用了 `--omit=optional`。
+- 提示“内置 cannbot-cli 不可用”：说明 TUI 子包存在，但内置 agent 子包 `@cannbot-release/cli-<suffix>`（或旧布局同包 `cannbot-cli`）缺失或为空；两类错误文案不同，便于区分。
+
+两种情况都可以通过重新完整安装解决：
 
 ```bash
 npm install -g cannbot
 ```
 
-重新完整安装后再执行 `cannbot`。安装时不要使用 `--omit=optional`。
+重新完整安装后再执行 `cannbot`。安装时不要使用 `--omit=optional`；启动器不会回退到 `PATH` 中的 `cannbot-cli`。
+
+### 执行 `cannbot` 没有反应，或提示文件不可执行
+
+1.2.1 版本曾出现安装后平台二进制丢失可执行位（`-rw-r--r--`）的问题：此时 `cannbot -v` 仍能输出版本号，但无参执行不会启动界面。新版本会在安装完成后自动补上可执行位，通常升级到新版本并重新安装即可：
+
+```bash
+npm install -g cannbot
+```
+
+如果安装时使用了 `--ignore-scripts`（安装后修复不会执行），启动器会提示具体文件路径与不可执行原因。按提示对**界面与内置智能体两个文件**补可执行位，例如：
+
+```bash
+root="$(npm root -g)"
+sudo chmod +x "$root/@cannbot-release/linux-x64/bin/cannbot"
+sudo chmod +x "$root/@cannbot-release/cli-linux-x64/bin/cannbot-cli"
+```
+
+请按实际安装的变体替换路径中的 `linux-x64`（受支持变体见安装章节）。
 
 ## macOS 上提示无法打开或“已损坏”
 
@@ -24,14 +47,14 @@ macOS 上的两个可执行文件（界面与内置智能体）未做代码签�
 确认无误后清除隔离标记：
 
 ```bash
-for bin in cannbot cannbot-cli; do
-  xattr -d com.apple.quarantine "$(npm root -g)/@cannbot-release/darwin-arm64/bin/$bin" 2>/dev/null || true
-done
+root="$(npm root -g)"
+xattr -d com.apple.quarantine "$root/@cannbot-release/darwin-arm64/bin/cannbot" 2>/dev/null || true
+xattr -d com.apple.quarantine "$root/@cannbot-release/cli-darwin-arm64/bin/cannbot-cli" 2>/dev/null || true
 ```
 
 `xattr -d com.apple.quarantine` 只是移除该文件的“下载隔离”标记，让 Gatekeeper 不再拦截。
 
-把路径中的 `@cannbot-release/darwin-arm64` 换成你实际安装的平台子包名。仍被拒绝时，可临时重新签名：
+界面可执行文件在运行时子包 `@cannbot-release/darwin-arm64`，内置智能体在内置 agent 子包 `@cannbot-release/cli-darwin-arm64`；请按你实际安装的变体替换这两个路径中的 `darwin-arm64`。仍被拒绝时，可临时重新签名：
 
 ```bash
 codesign --force --sign - "<可执行文件路径>"
@@ -47,7 +70,7 @@ codesign --force --sign - "<可执行文件路径>"
 2. 完成授权后弹窗没有变化，可关闭弹窗后重新 `/login`；
 3. 浏览器授权走不通时，改用 `/gitcode-token` 粘贴访问令牌。
 
-之前能用、现在要求重新登录，通常是因为换机器、重装系统、更换系统用户，或执行过 `/logout`；重新登录即可。
+之前能用、现在要求重新登录，通常是因为换机器、重装系统、更换系统用户，或执行过 `/logout`；重新登录即可。从旧版本升级后，直接运行 `cannbot-cli` 提示“未登录 CANNBot”，通常是共享库里还没有可用刷新令牌，按[旧用户升级：重新登录并直接使用 cannbot-cli](legacy-users-relogin.md)登录一次即可。
 
 ## 会话与智能体
 

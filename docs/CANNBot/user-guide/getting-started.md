@@ -6,7 +6,7 @@
 
 - 操作系统：Windows、Linux、macOS。
 - Node.js 18 或更高版本：仅 npm 安装出来的启动器脚本需要。发布包装好的是独立可执行文件，本身自带运行时，**不需要**另外安装 Bun。
-- 磁盘空间：安装后约占用 170 MB（内含界面可执行文件与内置智能体），请预留空间。
+- 磁盘空间：安装后约占用 260–270 MiB（界面可执行文件与内置智能体分别位于两个子包），请预留空间。
 
 安装时**不要**使用 `--omit=optional`，否则平台的运行文件不会被装上，装完会打不开。
 
@@ -30,14 +30,14 @@ npx cannbot
 cannbot
 ```
 
-CANNBot 是一个完整的终端应用，本身就包含两部分：
+CANNBot 是一个完整的终端应用，本身就包含两部分（安装时分别来自同一变体的两个子包，对使用者透明）：
 
 | 组成 | 说明 |
 | --- | --- |
-| 界面程序 `cannbot` | 你启动并操作的 TUI，负责登录、会话、分组、历史等 |
-| 内置智能体 `cannbot-cli` | 随包一起安装的智能体，也就是 `/harness` 列表里的 `cannbot` 选项 |
+| 界面程序 `cannbot` | 你启动并操作的 TUI，负责登录、会话、分组、历史等；位于运行时子包 `@cannbot-release/<suffix>` |
+| 内置智能体 `cannbot-cli` | 随包一起安装的智能体，也就是 `/harness` 列表里的 `cannbot` 选项；位于内置 agent 子包 `@cannbot-release/cli-<suffix>` |
 
-两者随同一个安装包一起提供，无需你分别安装。因此在 CANNBot 里选择 `cannbot` 作为智能体时可以直接使用；其它智能体（`opencode`、`codex`、`hermes`、`claude code`）才需要你自行准备。
+执行一次 `npm install -g cannbot` 会自动带上这两部分，无需你分别安装。因此在 CANNBot 里选择 `cannbot` 作为智能体时可以直接使用；其它智能体（`opencode`、`codex`、`hermes`、`claude code`）才需要你自行准备。
 
 ## 启动
 
