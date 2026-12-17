@@ -249,6 +249,8 @@ cat /home/developer/image-version.txt
 - 算力消耗以"核时"为单位，如创建 16vCPUs 环境，最多可用 45 小时
 - **环境开机即消耗算力，建议不用时及时关机**
 
+> **注意：** CANNLab 的 CPU 和 NPU 环境均不支持 Docker in Docker（DinD），即不支持在环境内启动 Docker 服务并运行其他容器。请直接在 CANNLab 环境中编写、编译和调试代码。
+
 #### 3.1.3 环境申请限制
 
 - NPU 和 CPU 资源**可各申请一个**
@@ -656,6 +658,7 @@ source /home/developer/Ascend/ascend-toolkit/set_env.sh
 |:---|:---|
 | **浏览器** | 推荐使用 Chrome 最新版，不支持 Firefox |
 | **用户权限** | 操作用户为 `developer`，不支持直接使用 `root` 登录。可通过 `sudo` 命令切换到 `root` 权限 |
+| **容器使用** | 不支持在 CANNLab 环境内启动 Docker 服务并运行其他容器（Docker in Docker，简称 DinD） |
 | **NPU 资源** | NPU 和 CPU 资源可各申请一个，不支持直接切换资源类型 |
 | **镜像升级** | 暂不支持直接升级镜像，需关机、删除环境后重新创建 |
 | **驱动升级** | 暂不支持个人环境的驱动版本升级，由平台统一规划 |

@@ -39,6 +39,8 @@ CANNLab instances have the following states:
 - Computing consumption is measured in "card-hours." For example, a 2-card instance can be used for a maximum of 50 hours.
 - **It is recommended to stop or delete instances when not in use to avoid unnecessary quota consumption.**
 
+> **Note:** Neither CPU nor NPU environments in CANNLab support Docker in Docker (DinD). You cannot start a Docker daemon inside the environment to run other containers. Write, compile, and debug your code directly in CANNLab.
+
 ### 3.2.3 Resource Application Limits
 
 - You can apply for **one NPU resource and one CPU resource**.
