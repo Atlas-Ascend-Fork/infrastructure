@@ -32,29 +32,53 @@ body:
   - type: dropdown
     attributes:
       label: 所属SIG
-      description: 仓库归属的SIG组
+      description: 仓库归属的 SIG，选项与社区 org-info.yaml 的 SIG 名单保持一致；名单中没有时选择“其它”，并在下一项填写 SIG 名称
       options:
-        - ops-math
+        - ops-basic
         - ops-nn
         - ops-transformer
-        - ops-cv
-        - ops-basic
-        - runtime
-        - ge
-        - hccl
-        - ascendc
-        - pto
-        - driver
-        - infrastructure
-        - security
+        - catlass
         - QA
+        - security
+        - infrastructure
         - doc
-        - tools
-        - framework-adapter
+        - aal
         - recipes
-        - 其它（请在备注说明）
+        - ascendc
+        - runtime
+        - hccl
+        - tools
+        - driver
+        - ge
+        - pto
+        - asnumpy
+        - shmem
+        - material-chemical-engineering
+        - electrical-engineering
+        - cannbot
+        - ops-linear-algebra
+        - framework-adapter
+        - intelligent-transportation-system
+        - render
+        - oil-gas-engineering
+        - embodied-ai
+        - crypto
+        - ai-for-ran
+        - biomolecule-computing
+        - multimodal-ai
+        - financial-engineering
+        - manufacturing
+        - local-ai
+        - AISHPerf
+        - 其它
     validations:
       required: true
+
+  - type: input
+    attributes:
+      label: 所属SIG补充
+      description: 仅当上一项选择“其它”时填写，请输入 SIG 名称（与社区 SIG 列表一致）；否则留空
+      placeholder: 例如：aal
 
   - type: input
     attributes:
