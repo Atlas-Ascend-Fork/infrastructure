@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Set, List, Dict, Any, Optional
 
 from .logger import info, warn, debug
-from .config import LICENSE_FILE_PATTERNS, LICENSE_EXTENSIONS
+from .config import LICENSE_FILE_PATTERNS, LICENSE_EXTENSIONS, THIRD_PARTY_LICENSE_DIR_MARKS
 
 # SPDX版本后缀文法：数字版本号 + 可选字母尾（如.3c）+ 可选SPDX限定符
 # （only/or-later/with-例外名，均为SPDX规范定义的封闭集合）。
@@ -25,6 +25,15 @@ from .config import LICENSE_FILE_PATTERNS, LICENSE_EXTENSIONS
 # 如 Apache-2.0 中的 ".0"、GPL-3.0-only 中的 ".0-only"、LPPL-1.3c 中的 ".3c"。
 SPDX_VERSION_SUFFIX = re.compile(
     r"\.[0-9]+[a-z]?(?:-(?:only|or-later|with-[a-z0-9]+(?:-[a-z0-9]+)*))?$",
+    re.IGNORECASE,
+)
+
+# 用于识别精确license关键词后"被误认为文件扩展名"的license类型限定符，
+# 如 FFmpeg COPYING.GPLv2 中的 ".gplv2"、COPYING.GPL2 中的 ".gpl2"、
+# COPYING.LGPL3 中的 ".lgpl3"、COPYING.DUAL 中的 ".dual"。
+# 词+数字文法天然无法匹配 .py/.c/.h 等源码后缀，防误伤。
+LICENSE_TYPE_QUALIFIER_SUFFIX = re.compile(
+    r"\.(?:(?:gpl|lgpl|agpl|fdl|gfdl)v?[0-9]+(?:\.[0-9]+)?|dual)$",
     re.IGNORECASE,
 )
 
@@ -129,6 +138,54 @@ def is_license_directory(dirname: str) -> bool:
     return "license" in dirname_lower
 
 
+def is_third_party_license_directory(dirname: str) -> bool:
+    """
+    判断目录名是否为三方件许可汇编目录（third_party_licenses/等）。
+
+    前提：dirname 已通过 is_license_directory（含licen[cs]e字样），本函数
+    在此基础上按命名标记识别"三方许可汇编"。标记清单渐进维护（见
+    THIRD_PARTY_LICENSE_DIR_MARKS），仅收录有真实仓库实例的命名。
+
+    Args:
+        dirname: 目录名
+
+    Returns:
+        bool: 是否是三方许可汇编目录
+    """
+    dirname_lower = dirname.lower()
+    return any(re.search(mark, dirname_lower) for mark in THIRD_PARTY_LICENSE_DIR_MARKS)
+
+
+def is_in_root_license_directory(file_path: str) -> bool:
+    """
+    判断扫描路径是否位于项目根一级license目录内（任意深度）。
+
+    路径契约与_is_valid_license_path一致：ScanCode记录以扫描根目录名开头
+    （如 json-3.11.3/LICENSES/MIT.txt，或 json-3.11.3.zip-extract/
+    json-3.11.3/LICENSES/MIT.txt前缀形态），剥离-extract前缀后parts[0]为
+    根目录名、parts[1]才是一级目录。深度<=2时无法区分"根名/文件"与
+    "一级目录/文件"（根目录名本身可能含license字样，如
+    license-checker-1.0/README），不启用目录判定。
+
+    注意：此处不做三方许可汇编目录排除——third_party_licenses/等目录内
+    非标准命名的license文件（如Unicode-DFS-2016）版权同样来自license全文，
+    不应进项目版权声明，与cann issue #610的三方排除精神一致。
+
+    用于版权提取的目录级跳过（cann issue #611）：与License段收录的
+    一级目录收录规则、_is_valid_license_path的深度>=3分支保持同一契约。
+
+    Args:
+        file_path: 扫描记录中的文件路径
+
+    Returns:
+        bool: 是否位于项目根一级license目录内
+    """
+    cleaned_parts = [p for p in Path(_clean_scancode_path(file_path)).parts if p]
+    if len(cleaned_parts) < 3:
+        return False
+    return is_license_directory(cleaned_parts[1])
+
+
 def get_license_files_from_root(root_path: Path) -> Set[str]:
     """
     获取项目根目录下的license相关文件的相对路径。
@@ -154,8 +211,12 @@ def get_license_files_from_root(root_path: Path) -> Set[str]:
                 if is_license_file(item.name):
                     license_files.add(item.name)
             elif item.is_dir():
-                # 检查目录名是否包含license字样
-                if is_license_directory(item.name):
+                # 含license字样的一级目录收录其中全部文件；
+                # 三方许可汇编目录（third_party_licenses/等）除外（cann issue #610）
+                dirname = item.name
+                if is_license_directory(dirname) and not is_third_party_license_directory(
+                    dirname
+                ):
                     # 收集该目录下的所有文件
                     for sub_item in item.rglob("*"):
                         if sub_item.is_file():
@@ -928,7 +989,11 @@ def _is_valid_license_path(file_path: str, target_license_files: Set[str]) -> bo
         # path_parts[0] 是项目根目录名（如 json-develop）
         # path_parts[1] 必须是 LICENSES 目录
         # path_parts[2:] 是 LICENSES 目录下的文件路径
-        if is_license_directory(path_parts[1]):
+        # 三方许可汇编目录（third_party_licenses/等）虽含license字样，排除（cann issue #610）
+        first_dir = path_parts[1]
+        if is_license_directory(first_dir) and not is_third_party_license_directory(
+            first_dir
+        ):
             # 是项目根目录下的一级LICENSES目录，接受任意深度的文件
             return True
         else:
