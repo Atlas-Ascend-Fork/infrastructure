@@ -1,4 +1,4 @@
-## 4.1 WebIDE Connection Issues
+## 5.1 WebIDE Connection Issues
 
 ### Q1: A periodic prompt appears: "Network unstable, webide recovering, please wait (28 seconds)"
 
@@ -10,6 +10,7 @@ The following error appears every few seconds when entering WebIDE:
 Network instability causes the connection between the WebIDE client and server to disconnect.
 
 **【Troubleshooting】** Check whether the network environment is normal from the following aspects:
+
 - Are you using proxy or VPN software? **Disable the proxy** and check whether the connection returns to normal.
 - Try changing the network environment, such as switching from Wi-Fi to wired network, or testing with a mobile hotspot.
 - Try opening WebIDE in a different browser. Chrome is recommended.
@@ -20,6 +21,7 @@ Network instability causes the connection between the WebIDE client and server t
 ![WebIDE Preparing](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/11_webide_preparing.png)
 
 **【Troubleshooting】**
+
 - Open browser developer tools with F12, click the "Network" tab, press F5 to refresh the page, and check whether the shim interface is pending and cannot be called.
 
 ![Shim Interface Pending](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/12_webide_network_pending.png)
@@ -29,6 +31,7 @@ Network instability causes the connection between the WebIDE client and server t
   - If VSCode also fails to connect, provide the current page URL and error screenshot, and contact operations personnel to investigate the backend cause.
 
 **【Recovery Methods for a Killed codearts-server Process】**
+
 - 【Possible Causes】
   - Running high-load tasks caused CPU or memory to be exhausted, and the process was killed.
   - The codeArts-server process starts with a default max-memory value of 4 GB. If a single process exceeds 4 GB, the process exits.
@@ -42,6 +45,7 @@ Network instability causes the connection between the WebIDE client and server t
 ![Connection Preempted](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/13_webide_preempted.png)
 
 **【Troubleshooting】**
+
 - A single instance supports up to 3 WebIDE windows. If more than 3 windows are opened, this prompt appears. Close extra windows and try again.
 
 ### Q4: Popup error: "Cloud development environment network connection is unstable. You can try reconnecting (or restarting) to restore the connection."
@@ -49,10 +53,11 @@ Network instability causes the connection between the WebIDE client and server t
 ![Network Connection Unstable](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/14_webide_conn_error.png)
 
 **【Troubleshooting】**
+
 1. Click "Reconnect".
 2. If the connection still fails, refer to the troubleshooting steps in **Q1**.
 
-## 4.2 VSCode Connection Issues
+## 5.2 VSCode Connection Issues
 
 ### Q1: VSCode shows "WebSocket connection failed" in the lower-right corner
 
@@ -67,6 +72,7 @@ Error prompt 2:
 ![WebSocket Connection Failed 2](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/16_vscode_websocket_error2.png)
 
 **【Troubleshooting】**
+
 - Confirm whether this is the first time using VSCode to connect to the development environment.
 - If so, check whether the proxy and remote-ssh configurations of the CANNLab Dev Space plugin are correct.
 
@@ -84,7 +90,7 @@ The developer plugin has an automatic idle logout feature for the developer acco
 - If reconnecting after a VSCode disconnection still redirects to AtomGit for login, check:
    - Whether the plugin version is the latest. Older versions have an idle time of 2 hours.
 
-## 4.3 Other Issues
+## 5.3 Other Issues
 
 ### Q1: Header files cannot be found when compiling operators
 

@@ -36,16 +36,28 @@
                 "sort": 90
         },
         {
+                "code": "ai-workbench",
+                "name": "AI 工作台",
+                "name_en": "AI Workbench",
+                "project_id": "7990062",
+                "ref": "master",
+                "file_path": "docs/CANNLab/V2/sections_zh/04-AI工作台.md",
+                "project_id_en": "7990062",
+                "ref_en": "master",
+                "file_path_en": "docs/CANNLab/V2/sections_en/04-ai-workbench.en.md",
+                "sort": 100
+        },
+        {
                 "code": "faq",
                 "name": "常见问题",
                 "name_en": "FAQ",
                 "project_id": "7990062",
                 "ref": "master",
-                "file_path": "docs/CANNLab/V2/sections_zh/04-常见问题.md",
+                "file_path": "docs/CANNLab/V2/sections_zh/05-常见问题.md",
                 "project_id_en": "7990062",
                 "ref_en": "master",
-                "file_path_en": "docs/CANNLab/V2/sections_en/04-faq.en.md",
-                "sort": 100
+                "file_path_en": "docs/CANNLab/V2/sections_en/05-faq.en.md",
+                "sort": 110
         },
         {
                 "code": "issue-feedback",
@@ -53,11 +65,11 @@
                 "name_en": "Issue Feedback",
                 "project_id": "7990062",
                 "ref": "master",
-                "file_path": "docs/CANNLab/V2/sections_zh/05-问题反馈.md",
+                "file_path": "docs/CANNLab/V2/sections_zh/06-问题反馈.md",
                 "project_id_en": "7990062",
                 "ref_en": "master",
-                "file_path_en": "docs/CANNLab/V2/sections_en/05-issue-feedback.en.md",
-                "sort": 110
+                "file_path_en": "docs/CANNLab/V2/sections_en/06-issue-feedback.en.md",
+                "sort": 120
         },
         {
                 "code": "constraints",
@@ -65,11 +77,11 @@
                 "name_en": "Constraints & Limitations",
                 "project_id": "7990062",
                 "ref": "master",
-                "file_path": "docs/CANNLab/V2/sections_zh/06-约束与限制.md",
+                "file_path": "docs/CANNLab/V2/sections_zh/07-约束与限制.md",
                 "project_id_en": "7990062",
                 "ref_en": "master",
-                "file_path_en": "docs/CANNLab/V2/sections_en/06-constraints-and-limitations.en.md",
-                "sort": 120
+                "file_path_en": "docs/CANNLab/V2/sections_en/07-constraints-and-limitations.en.md",
+                "sort": 130
         },
         {
                 "code": "appendix",
@@ -77,11 +89,11 @@
                 "name_en": "Appendix",
                 "project_id": "7990062",
                 "ref": "master",
-                "file_path": "docs/CANNLab/V2/sections_zh/07-附录.md",
+                "file_path": "docs/CANNLab/V2/sections_zh/08-附录.md",
                 "project_id_en": "7990062",
                 "ref_en": "master",
-                "file_path_en": "docs/CANNLab/V2/sections_en/07-appendix.en.md",
-                "sort": 130
+                "file_path_en": "docs/CANNLab/V2/sections_en/08-appendix.en.md",
+                "sort": 140
         },
         {
                 "code": "version-history",
@@ -89,10 +101,10 @@
                 "name_en": "Version History",
                 "project_id": "7990062",
                 "ref": "master",
-                "file_path": "docs/CANNLab/V2/sections_zh/08-版本历程.md",
+                "file_path": "docs/CANNLab/V2/sections_zh/09-版本历程.md",
                 "project_id_en": "7990062",
                 "ref_en": "master",
-                "file_path_en": "docs/CANNLab/V2/sections_en/08-version-history.en.md",
-                "sort": 140
+                "file_path_en": "docs/CANNLab/V2/sections_en/09-version-history.en.md",
+                "sort": 150
         }
         ]

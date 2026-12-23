@@ -1,4 +1,4 @@
-## 7.1 Appendix
+## 8.1 Appendix
 
 - **CANN Open-Source Repository**: https://gitcode.com/cann
 - **Infrastructure Repository** (Community infrastructure and meeting information): https://gitcode.com/cann/infrastructure
