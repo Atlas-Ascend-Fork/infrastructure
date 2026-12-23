@@ -560,7 +560,7 @@ CANNLab 支持通过本地 VS Code 远程连接云开发环境，需要安装 **
 
 AI 工作台是 CANNLab 中的 AI 开发工作台。在已连接的 CANNLab 环境里，你可以用自然语言把任务交给 Agent，由它读取代码、修改代码、执行命令，并把文件变更展示给你。
 
-![AI 工作台首页](images/40_ai_workbench_overview.png)
+![AI 工作台首页](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/40_ai_workbench_overview.png)
 
 **与 CANNLab 环境的关系**
 
@@ -581,7 +581,7 @@ AI 工作台直接使用 CANNLab 的环境和目录。使用前，先在 CANNLab
 
 进入会话后，界面分为左侧、中间、右侧和底部四个区域。
 
-![AI 工作台会话界面：左侧项目与会话、中间对话、右侧文件区、底部输入框](images/47_ai_workbench_interface.png)
+![AI 工作台会话界面：左侧项目与会话、中间对话、右侧文件区、底部输入框](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/47_ai_workbench_interface.png)
 
 | 区域 | 内容 |
 |:---|:---|
@@ -620,7 +620,7 @@ AI 工作台当前为白名单开放，暂未提供外部自助申请通道。�
 
    完成后，**我的环境**列表中该环境显示为**运行中**。
 
-   ![CANNLab 我的环境与左侧导航中的 AI 工作台入口](images/41_ai_workbench_env_running.png)
+   ![CANNLab 我的环境与左侧导航中的 AI 工作台入口](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/41_ai_workbench_env_running.png)
 
 3. 连接该环境并打开终端，执行以下命令安装并启动 AI 工作台服务：
 
@@ -630,7 +630,7 @@ AI 工作台当前为白名单开放，暂未提供外部自助申请通道。�
 
 4. 完成后，终端提示服务已在后台启动。
 
-   ![终端中启动 AI 工作台服务](images/42_ai_workbench_start_service.png)
+   ![终端中启动 AI 工作台服务](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/42_ai_workbench_start_service.png)
 
 5. 在 CANNLab 左侧导航点击 **AI 工作台**。
 
@@ -640,19 +640,19 @@ AI 工作台当前为白名单开放，暂未提供外部自助申请通道。�
 
 1. 在 CANNLab 左侧导航点击 **AI 工作台**。
 
-   ![CANNLab 左侧导航中的 AI 工作台入口](images/66_ai_workbench_entry.png)
+   ![CANNLab 左侧导航中的 AI 工作台入口](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/66_ai_workbench_entry.png)
 
 2. 在首页底部点击 **请选择连接环境**，选择一个**已启动**的环境。
 
    如果列表中没有已启动的环境，请先到 CANNLab 启动环境，再回到这里。
 
-   ![选择已启动的环境](images/43_ai_workbench_connect_env.png)
+   ![选择已启动的环境](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/43_ai_workbench_connect_env.png)
 
 3. 点击 **选择项目**，选择一个目录作为项目。
 
    完成后，底部会显示所选项目的名称。
 
-   ![选择目录作为项目](images/44_ai_workbench_select_project.png)
+   ![选择目录作为项目](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/44_ai_workbench_select_project.png)
 
 4. 在输入框上方选择一个 Agent。本节以 **Claude Code** 为例。
 
@@ -660,11 +660,11 @@ AI 工作台当前为白名单开放，暂未提供外部自助申请通道。�
 
    完成后，页面会进入会话，Agent 开始执行任务。
 
-   ![输入任务并发送](images/45_ai_workbench_first_task.png)
+   ![输入任务并发送](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/45_ai_workbench_first_task.png)
 
 6. 在对话中查看执行过程和结果；右侧切换到 **变更** 可以查看文件改动。
 
-   ![查看执行结果和文件变更](images/46_ai_workbench_task_result.png)
+   ![查看执行结果和文件变更](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/46_ai_workbench_task_result.png)
 
 > **说明：** 在首页输入框输入任务会直接开始新会话；在会话中点击左侧 **新会话** 可回到首页输入框。
 
@@ -681,7 +681,7 @@ AI 工作台当前为白名单开放，暂未提供外部自助申请通道。�
 
 完成后，页面进入会话，Agent 开始执行任务。
 
-![选择 Claude Code 并输入任务](images/45_ai_workbench_first_task.png)
+![选择 Claude Code 并输入任务](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/45_ai_workbench_first_task.png)
 
 **查看执行过程**
 
@@ -690,13 +690,13 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 - 点击 **思考过程** 或执行步骤右侧的箭头，可以展开或收起详情。
 - 任务执行期间，输入框右下角会显示停止按钮；需要中止时，点击该按钮。
 
-![任务执行中的执行过程与停止按钮](images/48_ai_workbench_execution_running.png)
+![任务执行中的执行过程与停止按钮](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/48_ai_workbench_execution_running.png)
 
 **子代理**
 
 主 Agent 可以派生子代理处理子任务。主 Agent 派生子代理时，界面会分为 **主代理** 和 **子代理** 两个面板，子代理的任务和结果显示在 **子代理** 面板中。
 
-![主代理与子代理面板](images/49_ai_workbench_subagent_message.png)
+![主代理与子代理面板](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/49_ai_workbench_subagent_message.png)
 
 ### 4.5 使用技能与工作流
 
@@ -704,11 +704,11 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 
 1. 在左侧导航点击 **技能**。
 
-   ![技能列表](images/50_ai_workbench_skill_list.png)
+   ![技能列表](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/50_ai_workbench_skill_list.png)
 
 2. 在技能列表中找到需要的技能，点击卡片右上角的加号；也可以打开技能详情，点击 **安装技能**。
 
-   ![点击卡片右上角的加号安装技能](images/54_ai_workbench_skill_install.png)
+   ![点击卡片右上角的加号安装技能](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/54_ai_workbench_skill_install.png)
 
 3. 安装完成后，技能会出现在 **我的** 中。
 
@@ -719,9 +719,9 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
    - **本地上传**：拖入或选择技能包，点击 **下一步**，按提示完成文件预览和基本信息。
    - **代码仓导入**：填写 GitCode 仓库地址，点击 **读取仓库**，按提示完成文件预览和基本信息。
 
-   ![本地上传技能包](images/55_ai_workbench_skill_upload_local.png)
+   ![本地上传技能包](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/55_ai_workbench_skill_upload_local.png)
 
-   ![从 GitCode 代码仓导入技能](images/56_ai_workbench_skill_upload_repo.png)
+   ![从 GitCode 代码仓导入技能](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/56_ai_workbench_skill_upload_repo.png)
 
 3. 上传完成后，技能会出现在 **我的** 中，可以直接使用；提交审核并批准后，其他用户也能使用。
 
@@ -732,11 +732,11 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 
 在 **我的** 中找到已安装的技能，点击卡片上的圆圈加号（在对话中使用）；也可以打开技能详情，点击 **在对话中使用**。
 
-![已安装技能详情页的“在对话中使用”按钮](images/57_ai_workbench_skill_detail.png)
+![已安装技能详情页的“在对话中使用”按钮](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/57_ai_workbench_skill_detail.png)
 
 完成后，页面会回到首页，输入框中会选中该技能。
 
-![输入框中已选中技能](images/51_ai_workbench_skill_selected.png)
+![输入框中已选中技能](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/51_ai_workbench_skill_selected.png)
 
 **使用工作流**
 
@@ -745,11 +745,11 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 
    完成后，输入框中会选中该工作流。
 
-   ![工作流详情](images/52_ai_workbench_workflow_detail.png)
+   ![工作流详情](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/52_ai_workbench_workflow_detail.png)
 
 3. 输入任务并发送，工作流开始运行。会话顶部会显示工作流名称，对话中显示执行步骤。
 
-   ![工作流运行中](images/53_ai_workbench_workflow_running.png)
+   ![工作流运行中](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/53_ai_workbench_workflow_running.png)
 
 **在对话中选择**
 
@@ -767,9 +767,9 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 
 在 **按文件名搜索** 中输入文件名，可以快速定位文件。如果文件列表没有及时更新，点击右上角的 **刷新**。
 
-![右侧文件树](images/58_ai_workbench_file_tree.png)
+![右侧文件树](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/58_ai_workbench_file_tree.png)
 
-![文件内容预览](images/59_ai_workbench_file_preview.png)
+![文件内容预览](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/59_ai_workbench_file_preview.png)
 
 **预览 HTML 和图片**
 
@@ -783,7 +783,7 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 
 点击顶部的 **变更列表**，可以返回变更文件列表。
 
-![变更对比](images/60_ai_workbench_file_diff.png)
+![变更对比](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/60_ai_workbench_file_diff.png)
 
 ### 4.7 会话与项目管理
 
@@ -799,17 +799,17 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 | **归档** | 归档会话；归档后不在当前会话列表中显示 |
 | **删除** | 删除会话 |
 
-![会话操作菜单](images/61_ai_workbench_session_menu.png)
+![会话操作菜单](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/61_ai_workbench_session_menu.png)
 
 置顶后，会话会显示在左侧的 **置顶** 分组中。
 
-![置顶后的会话和取消置顶菜单](images/63_ai_workbench_session_state.png)
+![置顶后的会话和取消置顶菜单](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/63_ai_workbench_session_state.png)
 
 **查看已归档对话**
 
 归档后的会话不会显示在当前会话列表中。在左侧导航底部点击 **设置**，进入 **已归档对话**，可以查看归档的会话。
 
-![已归档对话列表](images/64_ai_workbench_archived_sessions.png)
+![已归档对话列表](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/64_ai_workbench_archived_sessions.png)
 
 在已归档对话列表中，可以把会话 **恢复** 或 **删除**。
 
@@ -819,7 +819,7 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 
 点击项目右侧的箭头，可以展开或收起该项目下的会话。
 
-![项目信息](images/62_ai_workbench_project_menu.png)
+![项目信息](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/62_ai_workbench_project_menu.png)
 
 ### 4.8 约束与限制
 
@@ -872,7 +872,7 @@ AI 工作台会根据所选 CANNLab 环境的规格自动选择资源限制档�
 **【问题现象】**
 打开 AI 工作台或提交任务时，页面提示 **环境连接失败**，并显示“cannbot-core无响应，请在环境终端运行：”。
 
-![环境连接失败提示](images/65_ai_workbench_connection_failed.png)
+![环境连接失败提示](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/65_ai_workbench_connection_failed.png)
 
 **【问题原因】**
 CANNLab 环境中没有安装或启动 AI 工作台服务。

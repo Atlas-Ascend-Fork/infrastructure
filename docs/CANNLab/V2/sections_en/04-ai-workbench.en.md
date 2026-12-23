@@ -2,7 +2,7 @@
 
 AI Workbench is the AI development workbench in CANNLab. In a connected CANNLab environment, you can hand a task to an Agent in natural language, and the Agent reads code, modifies code, runs commands, and shows you the file changes.
 
-![AI Workbench homepage](../images/40_ai_workbench_overview.png)
+![AI Workbench homepage](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/40_ai_workbench_overview.png)
 
 **Relationship to the CANNLab Environment**
 
@@ -23,7 +23,7 @@ You can also choose different Agents and use skills and workflows to complete sp
 
 After you enter a session, the interface is divided into four areas: left, center, right, and bottom.
 
-![AI Workbench session interface: projects and sessions on the left, conversation in the center, files on the right, and the input box at the bottom](../images/47_ai_workbench_interface.png)
+![AI Workbench session interface: projects and sessions on the left, conversation in the center, files on the right, and the input box at the bottom](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/47_ai_workbench_interface.png)
 
 | Area | Content |
 |:---|:---|
@@ -62,7 +62,7 @@ AI Workbench is currently available on a whitelist basis, and there is no extern
 
    When it is ready, the environment is shown as **Running** in the **My Environments** list.
 
-   ![My Environments in CANNLab and the AI Workbench entry in the left navigation](../images/41_ai_workbench_env_running.png)
+   ![My Environments in CANNLab and the AI Workbench entry in the left navigation](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/41_ai_workbench_env_running.png)
 
 3. Connect to the environment and open a terminal, then run the following command to install and start the AI Workbench service:
 
@@ -72,7 +72,7 @@ AI Workbench is currently available on a whitelist basis, and there is no extern
 
 4. When the command finishes, the terminal indicates that the service has started in the background.
 
-   ![Starting the AI Workbench service in the terminal](../images/42_ai_workbench_start_service.png)
+   ![Starting the AI Workbench service in the terminal](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/42_ai_workbench_start_service.png)
 
 5. In the CANNLab left navigation, click **AI Workbench**.
 
@@ -82,19 +82,19 @@ This section walks you through a real task, from entering AI Workbench to seeing
 
 1. In the CANNLab left navigation, click **AI Workbench**.
 
-   ![AI Workbench entry in the CANNLab left navigation](../images/66_ai_workbench_entry.png)
+   ![AI Workbench entry in the CANNLab left navigation](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/66_ai_workbench_entry.png)
 
 2. At the bottom of the homepage, click **Select Environment** and choose an environment that is **Started**.
 
    If no environment is started, start one in CANNLab first, then return here.
 
-   ![Select a started environment](../images/43_ai_workbench_connect_env.png)
+   ![Select a started environment](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/43_ai_workbench_connect_env.png)
 
 3. Click **Select Project** and choose a directory as your project.
 
    After you select it, the project name is shown at the bottom.
 
-   ![Select a directory as the project](../images/44_ai_workbench_select_project.png)
+   ![Select a directory as the project](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/44_ai_workbench_select_project.png)
 
 4. Select an Agent above the input box. This section uses **Claude Code** as an example.
 
@@ -102,11 +102,11 @@ This section walks you through a real task, from entering AI Workbench to seeing
 
    The page switches to the session view and the Agent starts working.
 
-   ![Enter a task and send it](../images/45_ai_workbench_first_task.png)
+   ![Enter a task and send it](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/45_ai_workbench_first_task.png)
 
 6. View the execution process and result in the conversation. Switch to **Changes** on the right to view file changes.
 
-   ![View the task result and file changes](../images/46_ai_workbench_task_result.png)
+   ![View the task result and file changes](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/46_ai_workbench_task_result.png)
 
 > **Note**
 > Entering a task in the homepage input box starts a new session directly. In a session, click **New Session** on the left to return to the homepage input box.
@@ -124,7 +124,7 @@ Select an Agent above the input box. The selected Agent is highlighted. This sec
 
 The page switches to the session view and the Agent starts working.
 
-![Select Claude Code and enter a task](../images/45_ai_workbench_first_task.png)
+![Select Claude Code and enter a task](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/45_ai_workbench_first_task.png)
 
 **View the Execution Process**
 
@@ -133,13 +133,13 @@ While the Agent works, it lists its thinking process and execution steps in the 
 - Click **Thinking Process** or the arrow to the right of an execution step to expand or collapse the details.
 - While the task is running, a stop button is shown at the lower-right corner of the input box. Click it to stop the task.
 
-![Execution process and stop button while a task is running](../images/48_ai_workbench_execution_running.png)
+![Execution process and stop button while a task is running](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/48_ai_workbench_execution_running.png)
 
 **Subagents**
 
 The main Agent can create subagents to handle subtasks. When it does, the interface is split into **Main Agent** and **Subagent** panels, and the subagent's task and results are shown in the **Subagent** panel.
 
-![Main Agent and Subagent panels](../images/49_ai_workbench_subagent_message.png)
+![Main Agent and Subagent panels](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/49_ai_workbench_subagent_message.png)
 
 ## 4.5 Using Skills and Workflows
 
@@ -147,11 +147,11 @@ The main Agent can create subagents to handle subtasks. When it does, the interf
 
 1. In the left navigation, click **Skills**.
 
-   ![Skill list](../images/50_ai_workbench_skill_list.png)
+   ![Skill list](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/50_ai_workbench_skill_list.png)
 
 2. Find the skill you need and click the plus icon at the upper-right corner of its card. You can also open the skill details and click **Install Skill**.
 
-   ![Click the plus icon at the upper-right corner of a skill card to install it](../images/54_ai_workbench_skill_install.png)
+   ![Click the plus icon at the upper-right corner of a skill card to install it](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/54_ai_workbench_skill_install.png)
 
 3. After installation, the skill appears in **My Skills**.
 
@@ -162,9 +162,9 @@ The main Agent can create subagents to handle subtasks. When it does, the interf
    - **Local Upload**: Drag in or select a skill package, click **Next**, and follow the prompts to complete file preview and basic information.
    - **Import from Repository**: Enter the GitCode repository URL, click **Read Repository**, and follow the prompts to complete file preview and basic information.
 
-   ![Upload a skill package locally](../images/55_ai_workbench_skill_upload_local.png)
+   ![Upload a skill package locally](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/55_ai_workbench_skill_upload_local.png)
 
-   ![Import a skill from a GitCode repository](../images/56_ai_workbench_skill_upload_repo.png)
+   ![Import a skill from a GitCode repository](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/56_ai_workbench_skill_upload_repo.png)
 
 3. After upload, the skill appears in **My Skills** and can be used immediately. After it is submitted for review and approved, other users can also use it.
 
@@ -175,11 +175,11 @@ The main Agent can create subagents to handle subtasks. When it does, the interf
 
 In **My Skills**, find an installed skill and click the circled plus icon on its card (Use in Conversation). You can also open the skill details and click **Use in Conversation**.
 
-![Installed skill details with the Use in Conversation button](../images/57_ai_workbench_skill_detail.png)
+![Installed skill details with the Use in Conversation button](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/57_ai_workbench_skill_detail.png)
 
 The page returns to the homepage, and the skill is selected in the input box.
 
-![Skill selected in the input box](../images/51_ai_workbench_skill_selected.png)
+![Skill selected in the input box](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/51_ai_workbench_skill_selected.png)
 
 **Use a Workflow**
 
@@ -188,11 +188,11 @@ The page returns to the homepage, and the skill is selected in the input box.
 
    The workflow is selected in the input box.
 
-   ![Workflow details](../images/52_ai_workbench_workflow_detail.png)
+   ![Workflow details](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/52_ai_workbench_workflow_detail.png)
 
 3. Enter a task and send it; the workflow starts running. The workflow name is shown at the top of the session, and the execution steps are shown in the conversation.
 
-   ![Workflow running](../images/53_ai_workbench_workflow_running.png)
+   ![Workflow running](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/53_ai_workbench_workflow_running.png)
 
 **Select in the Conversation**
 
@@ -210,9 +210,9 @@ On the right side of a session, use the **Files**, **Changes**, and **Preview** 
 
 Type a file name in **Search by File Name** to locate a file quickly. If the file list is not up to date, click **Refresh** at the upper-right corner.
 
-![File tree on the right](../images/58_ai_workbench_file_tree.png)
+![File tree on the right](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/58_ai_workbench_file_tree.png)
 
-![File content preview](../images/59_ai_workbench_file_preview.png)
+![File content preview](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/59_ai_workbench_file_preview.png)
 
 **Preview HTML and Images**
 
@@ -226,7 +226,7 @@ The **Preview** tab is available only for HTML and image files. When you view th
 
 Click **Change List** at the top to return to the list of changed files.
 
-![Change comparison](../images/60_ai_workbench_file_diff.png)
+![Change comparison](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/60_ai_workbench_file_diff.png)
 
 ## 4.7 Session and Project Management
 
@@ -242,17 +242,17 @@ In the session list on the left, click **...** to the right of a session to open
 | **Archive** | Archive the session; archived sessions are no longer shown in the current session list |
 | **Delete** | Delete the session |
 
-![Session actions menu](../images/61_ai_workbench_session_menu.png)
+![Session actions menu](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/61_ai_workbench_session_menu.png)
 
 After you pin a session, it appears in the **Pinned** group on the left.
 
-![Pinned session and Unpin menu](../images/63_ai_workbench_session_state.png)
+![Pinned session and Unpin menu](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/63_ai_workbench_session_state.png)
 
 **View Archived Conversations**
 
 Archived sessions are not shown in the current session list. At the bottom of the left navigation, click **Settings**, then open **Archived Conversations** to view archived sessions.
 
-![Archived conversations list](../images/64_ai_workbench_archived_sessions.png)
+![Archived conversations list](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/64_ai_workbench_archived_sessions.png)
 
 In the archived conversations list, you can **Restore** or **Delete** a session.
 
@@ -262,7 +262,7 @@ In the project list on the left, click **...** to the right of a project name to
 
 Click the arrow to the right of a project to expand or collapse its sessions.
 
-![Project information](../images/62_ai_workbench_project_menu.png)
+![Project information](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/62_ai_workbench_project_menu.png)
 
 ## 4.8 Constraints and Limitations
 
@@ -315,7 +315,7 @@ Multiple tabs in the same environment share the concurrency quotas above.
 **【Symptom】**
 When you open AI Workbench or submit a task, the page shows **Environment Connection Failed** and the message "cannbot-core is not responding. Please run the following in the environment terminal:".
 
-![Environment connection failure prompt](../images/65_ai_workbench_connection_failed.png)
+![Environment connection failure prompt](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/65_ai_workbench_connection_failed.png)
 
 **【Root Cause】**
 The AI Workbench service is not installed or started in the CANNLab environment.
