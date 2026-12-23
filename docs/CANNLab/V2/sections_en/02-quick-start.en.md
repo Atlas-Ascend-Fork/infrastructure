@@ -9,80 +9,78 @@
 
 **Environment Access**
 
-- If you prefer browser-based online development, such as Code Server, install Chrome in advance.
-- If you prefer local IDE development, such as VSCode or JetBrains IDEs, install VSCode in advance.
+- If you use a browser-based IDE such as Code Server, we recommend installing Chrome before you begin.
+- VS Code is the only supported local IDE. Install it before you begin.
 
 ## 2.2 Operation Steps
 
 ### 2.2.1 Create an Environment
 
-1. Go to the CANN open-source organization at https://gitcode.com/cann.
-2. Click the **CANNLab** tab in the navigation bar to enter the CANNLab homepage.
+1. Go to the CANN open-source organization at https://gitcode.com/cann
+2. Click the **CANNLab** tab in the navigation bar to open the CANNLab homepage
 
-![CANN Open-Source Organization](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/01_cannlab_portal_v2.png)
+   ![CANN Open-Source Organization](../images/01_cannlab_portal_en_v2.png)
 
-3. In the left navigation bar, switch to **My Environments** and click **New Environment** to create an NPU environment.
+3. In the left sidebar, select **Your Environments**, then click **New Environment** to create an NPU environment
 
-![CANNLab Entry](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/02_cannlab_create_v2.png)
+   ![CANNLab Entry](../images/02_cannlab_create_en_v2.png)
 
-Please select the A2 or A3 environment as needed, and then choose the template and NPU specifications.
+   Choose an A2 or A3 environment, then select a template and the NPU specifications you need.
 
-![CANNLab Entry](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/03_cannlab_createnpuenv_v2.png)
+   ![CANNLab Entry](../images/03_cannlab_createnpuenv_en_v2.png)
 
-After the environment is created, the NPU environment start automatically. You can perform operations such as power on/off, connect, CANN package upgrade, and delete on the **My Environment**.
+   The NPU environment starts automatically after creation. On the **Your Environments** page, you can start, stop, or delete the environment, connect to it, and upgrade its CANN package.
 
-![CANNLab Entry](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/04_cannlab_trnon_connectenv_v2.png)
+   ![CANNLab Entry](../images/04_cannlab_trnon_connectenv_en_v2.png)
 
-4. Through the above methods, you can create a CPU environment.
+4. You can create a CPU environment by following the same steps.
 
 ### 2.2.2 Use the Environment
-
-![CANNLab Entry](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/05_cannlab_connectenv_v2.png)
 
 After the environment is created successfully, click **"Connect"** and select a connection method.
 
 | Method | Use Case | Description |
 |:---|:---|:---|
-| **WebIDE** | Lightweight development, cross-device use | Open directly in browser, no software installation required |
-| **Visual Studio Code** | Heavy development, prefer local editor | Requires plugins for connecting to the cloud development environment |
+| **Web IDE** | Lightweight development, cross-device use | Open directly in browser, no software installation required |
+| **Visual Studio Code (local)** | Intensive development or a preference for a local editor | Requires plugins for connecting to the cloud development environment |
+
+![Connect to the environment](../images/05_cannlab_connectenv_en_v2.png)
 
 #### 2.2.2.1 WebIDE Connection
 
-1. Click **"Connect"** -> Select **"WebIDE"**
-2. Wait for the page to load, then enter the in-browser IDE
-3. WebIDE supports up to **3** independent work windows simultaneously, but opening multiple work windows is not recommended
-4. After successful connection, it will display as follows:
+1. Click **Connect**, then select **Web IDE**
+2. Wait for the IDE to load in your browser
+3. Once connected, you will see the following screen:
 
-   ![WebIDE Connected Page](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/06_webide_connected.png)
+   ![WebIDE Connected Page](../images/06_webide_connected_en.png)
 
 > **Note**
-> - Currently supports Chrome browser
-> - If the page freezes or disconnects, try shutting down and restarting the instance
+>
+> - We recommend using Chrome.
+> - WebIDE supports up to **3** independent windows at a time, but we recommend using only one.
+> - If the page freezes or the connection drops, try stopping the environment and starting it again.
 
-#### 2.2.2.2 Local VSCode Connection
+#### 2.2.2.2 Local VS Code Connection
 
-1. Click **"Connect"** -> Select **"Visual Studio Code"**
-2. On first use, install the CANNLab Dev Space and Remote SSH plugins as prompted.
-3. Click the plugin icon -> "Login", then authorize with your AtomGit account in the browser.
+1. Click **Connect**, then select **Visual Studio Code (local)**
+2. The first time you connect, follow the prompts to install the CANNLab Dev Space and Remote - SSH extensions
+3. Click the plugin icon, then click **Sign In** and authorize access with your AtomGit account in the browser.
 
-   ![VSCode Plugin Login](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/07_vscode_login.png)
+   ![VS Code Plugin Login](../images/07_vscode_login_en.png)
 
-4. After successful login, click here for remote connection
+4. After signing in, find the running environment you want to connect to. Click the plug icon to its right (labeled **Open in Current Window** on hover) to connect in the current VS Code window
 
-   ![VSCode Remote Connection](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/08_vscode_connect.png)
+   ![VS Code Remote Connection](../images/08_vscode_connect_en.png)
 
 5. Click the plugin icon -> "Install" -> Select **"Linux"** -> "Trust folder and continue"
 
 6. After successful connection, you will see the following window:
 
-   ![VSCode Connected Window](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/09_vscode_connected_v2.png)
-
-> **Note**
-> - The plugin's idle logout time is 24 hours; operation within 24 hours will not cause disconnection
+   ![VS Code Connected Window](../images/09_vscode_connected_en_v2.png)
 
 ## 2.3 Verification
 
-After successful connection (whether using WebIDE or VSCode), run the following commands in the terminal to verify the environment:
+After successful connection (whether using WebIDE or VS Code), run the following commands in the terminal to verify the environment:
 
 ```bash
 # View NPU information

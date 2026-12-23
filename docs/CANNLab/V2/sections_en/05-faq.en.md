@@ -1,4 +1,10 @@
-## 5.1 WebIDE Connection Issues
+## 5.1 Environment Creation Issues
+
+### Q1: Insufficient resources when creating an environment
+
+**【Troubleshooting】** The current resource pool has no available resources. Try a different compute specification.
+
+## 5.2 WebIDE Connection Issues
 
 ### Q1: A periodic prompt appears: "Network unstable, webide recovering, please wait (28 seconds)"
 
@@ -9,16 +15,18 @@ The following error appears every few seconds when entering WebIDE:
 **【Root Cause】**
 Network instability causes the connection between the WebIDE client and server to disconnect.
 
-**【Troubleshooting】** Check whether the network environment is normal from the following aspects:
+**【Troubleshooting】** Follow these steps to check your network connection.
 
-- Are you using proxy or VPN software? **Disable the proxy** and check whether the connection returns to normal.
+- If you use a proxy or VPN, **temporarily disable it and try again** to see whether the connection is restored.
 - Try changing the network environment, such as switching from Wi-Fi to wired network, or testing with a mobile hotspot.
-- Try opening WebIDE in a different browser. Chrome is recommended.
-- If none of the above methods resolve the issue, provide the current page URL and error screenshot, and contact technical support.
+- If none of the steps above resolves the issue, follow the instructions in [Report an Issue](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNLab/V2/sections_en/06-issue-feedback.en.md#61-report-an-issue) to submit the current page URL and a screenshot of the error.
 
 ### Q2: During use, the page suddenly prompts: "WebIDE environment preparing, approximately 1-2 minutes, please wait patiently"
 
 ![WebIDE Preparing](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/11_webide_preparing.png)
+
+**【Root Cause】**
+High-load tasks can exhaust the available CPU or memory, causing the `codearts-server` process to terminate and preventing WebIDE from connecting.
 
 **【Troubleshooting】**
 
@@ -26,71 +34,100 @@ Network instability causes the connection between the WebIDE client and server t
 
 ![Shim Interface Pending](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/12_webide_network_pending.png)
 
-- Try connecting with VSCode:
-  - If VSCode connects successfully, the backend codeArts-server process of the instance has been killed. Use the recovery methods below.
-  - If VSCode also fails to connect, provide the current page URL and error screenshot, and contact operations personnel to investigate the backend cause.
+- Try connecting with VS Code. If it connects successfully, the `codearts-server` process has stopped. Use one of the recovery methods below.
+- If VS Code also fails to connect, follow the steps in [Report an Issue](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNLab/V2/sections_en/06-issue-feedback.en.md#61-report-an-issue) and include the current page URL and a screenshot of the error so the support team can investigate the issue on the server side.
 
-**【Recovery Methods for a Killed codearts-server Process】**
+**【Recovery Methods】**
 
-- 【Possible Causes】
-  - Running high-load tasks caused CPU or memory to be exhausted, and the process was killed.
-  - The codeArts-server process starts with a default max-memory value of 4 GB. If a single process exceeds 4 GB, the process exits.
-- 【Recovery Methods】
-  - Method 1: If VSCode can connect normally, manually restart the process through the SSH terminal without shutting down the instance. This is suitable when the environment contains important data and cannot be shut down directly.
-  - Method 2: Shut down and restart the instance. The process will be restarted automatically. This is suitable when the environment does not contain important data, because data in non-persistent directories will be lost during shutdown.
-  - 【Platform Recommendation】 Recreate the instance with the latest image. The latest image increases the process max-memory startup parameter to 6 GB or 8 GB, reducing the chance of this process being killed.
+- Method 1: Restart the process manually from the VS Code SSH terminal.
 
-### Q3: Popup error: "Connection preempted. You may have opened multiple windows. Try reconnecting."
+  ```bash
+  ~/codearts/bin/codearts-server --without-connection-token --locale zh-cn --port 8888 --host 127.0.0.1 >~/code-server.log 2>&1 &
+  ```
 
-![Connection Preempted](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/13_webide_preempted.png)
+  Verify that the process is running.
 
-**【Troubleshooting】**
+  ```bash
+  ps -ef | grep codearts-server
+  ```
 
-- A single instance supports up to 3 WebIDE windows. If more than 3 windows are opened, this prompt appears. Close extra windows and try again.
+  Once the process is running, refresh the page to restore the WebIDE connection.
+- Method 2: Stop the environment, then start it again. The process restarts automatically.
 
-### Q4: Popup error: "Cloud development environment network connection is unstable. You can try reconnecting (or restarting) to restore the connection."
+### Q3: Popup error: "Cloud development environment network connection is unstable. You can try reconnecting (or restarting) to restore the connection."
 
 ![Network Connection Unstable](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/14_webide_conn_error.png)
 
 **【Troubleshooting】**
 
-1. Click "Reconnect".
-2. If the connection still fails, refer to the troubleshooting steps in **Q1**.
+1. Check that your network meets the platform's network access requirements.
+2. Click **Reconnect**.
+3. If the AtomGit cache has expired or been cleared, sign out of AtomGit, sign back in, and reopen CANNLab.
+4. If you still cannot reconnect, report the connection failure as described in [Report an Issue](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNLab/V2/sections_en/06-issue-feedback.en.md#61-report-an-issue).
 
-## 5.2 VSCode Connection Issues
+**Additional WebIDE screenshot showing a preempted connection**
 
-### Q1: VSCode shows "WebSocket connection failed" in the lower-right corner
+![Connection Preempted](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/13_webide_preempted.png)
 
-VSCode shows "WebSocket connection failed" in the lower-right corner.
+## 5.3 VS Code Connection Issues
 
-Error prompt 1:
+### Q1: VS Code disconnects after a period of inactivity and requires AtomGit authorization again
+
+**【Symptoms】**
+After VS Code disconnects, reconnecting requires you to sign in to AtomGit and authorize access again.
+
+**【Root Cause】**
+VS Code connects to the server through Remote-SSH. If the network drops, you may need to reconnect. The extension signs you out after 24 hours of inactivity. In normal use, activity within that period keeps the connection active.
+
+**【Troubleshooting】**
+
+- If VS Code frequently disconnects, check for network interruptions caused by computer sleep, unstable proxy settings, or other network issues.
+- If reconnecting still redirects you to AtomGit to sign in, check that you have the latest extension version. Older versions sign out after 2 hours of inactivity.
+
+### Q2: Troubleshoot a failed VS Code connection
+
+**【Symptoms】** VS Code shows `Connection failed` in the lower-right corner.
 
 ![WebSocket Connection Failed](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/15_vscode_websocket_error.png)
-
-Error prompt 2:
 
 ![WebSocket Connection Failed 2](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/16_vscode_websocket_error2.png)
 
 **【Troubleshooting】**
 
-- Confirm whether this is the first time using VSCode to connect to the development environment.
-- If so, check whether the proxy and remote-ssh configurations of the CANNLab Dev Space plugin are correct.
+1. If this is your first connection, check the CANNLab Dev Space and Remote-SSH configuration.
+2. If you have connected before:
+   - Close the SSH connection and reconnect.
+   - Try connecting through WebIDE. If WebIDE also fails, stop the environment and start it again.
+   - If WebIDE connects, the environment is working. Follow the instructions in [Report an Issue](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNLab/V2/sections_en/06-issue-feedback.en.md#61-report-an-issue) and include the VS Code connection error log.
+3. If the issue persists, uninstall the Remote-SSH extension and try connecting again.
 
-### Q2: VSCode disconnects after a period of inactivity and requires AtomGit authorization again
+### Q3: Could not establish connection (multiple computers connected)
 
-**【Feature Description】**
+**【Symptoms】** The SSH connection drops and repeatedly reconnects after initially connecting to the environment.
 
-VSCode connects to the server through remote-ssh. If the network disconnects, you may need to reconnect to the remote server after reopening the VSCode window.
-The developer plugin has an automatic idle logout feature for the developer account. The current idle time is 24 hours, so in principle the connection will not be interrupted as long as there is activity within 24 hours.
+![Connection error prompt in VS Code](https://raw.gitcode.com/user-images/assets/8739409/b04ac410-3a76-44b6-ba48-2383833f6894/image.png)
+
+Error log: `ssh: connect to host 127.0.0.1 port 20022: Connection refused`
+
+![SSH connection refused in the VS Code log](https://raw.gitcode.com/user-images/assets/8739409/4a345337-2919-425d-916a-0284490ea76b/image.png)
+
+**【Root Cause】** VS Code does not support connecting to the same environment from multiple computers at the same time.
+
+**【Troubleshooting】** Close the connection on one of the computers.
+
+### Q4: Could not establish connection (Bad permissions)
+
+**【Symptoms】**
+Error log: `Bad permissions. Try removing permissions for user: \Everyone (S-1-1-0) on file C:/Users/xxxxx/.ssh/config`
 
 **【Troubleshooting】**
 
-- If VSCode disconnects frequently, check whether network jitter exists. Possible causes include computer sleep, unstable overseas proxy settings, and other network factors.
+1. Click the gear icon in the lower-left corner of VS Code and open **Settings**.
+2. Search for `remote ssh` and add the path to the SSH configuration file, for example `C:\Users\xxx\.atomgitdevenv\.ssh\config`
 
-- If reconnecting after a VSCode disconnection still redirects to AtomGit for login, check:
-   - Whether the plugin version is the latest. Older versions have an idle time of 2 hours.
+![SSH configuration file path in VS Code settings](https://raw.gitcode.com/user-images/assets/8739409/2631ef06-469b-4b20-8559-c4f9ecdf17fd/image.png)
 
-## 5.3 Other Issues
+## 5.4 Other Issues
 
 ### Q1: Header files cannot be found when compiling operators
 
@@ -100,10 +137,6 @@ The developer plugin has an automatic idle logout feature for the developer acco
 source /home/developer/Ascend/ascend-toolkit/set_env.sh
 ```
 
-### Q2: Insufficient resources when creating an instance
+### Q2: Cannot find the code project directory
 
-**Solution:** The current resource pool has no available resources. Try a different compute specification.
-
-### Q3: Cannot find the code project directory
-
-**Troubleshooting:** Run `ls /mnt/workspace` to check whether the code directory exists. If it was not automatically pulled, submit an Issue for feedback.
+**【Troubleshooting】** Run `ls /mnt/workspace` to check whether the code directory exists. If the repository was not cloned automatically, submit an issue as described in [Report an Issue](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNLab/V2/sections_en/06-issue-feedback.en.md#61-report-an-issue).

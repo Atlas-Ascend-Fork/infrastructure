@@ -62,7 +62,7 @@
         {
                 "code": "issue-feedback",
                 "name": "问题反馈",
-                "name_en": "Issue Feedback",
+                "name_en": "Report an Issue",
                 "project_id": "7990062",
                 "ref": "master",
                 "file_path": "docs/CANNLab/V2/sections_zh/06-问题反馈.md",
