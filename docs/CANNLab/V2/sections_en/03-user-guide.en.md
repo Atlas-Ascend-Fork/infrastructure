@@ -90,13 +90,13 @@ File upload/download is supported directly via the WebIDE interface or VS Code p
 
 **Upload and download in WebIDE**
 
-![Download and Upload commands in the WebIDE Explorer context menu](../images/20_webide_upload_download_en.png)
+![Download and Upload commands in the WebIDE Explorer context menu](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/20_webide_upload_download_en.png)
 
 > In WebIDE, the per-file limit is **50 MB** for uploads and **80 MB** for downloads. If a file exceeds the limit, split it into smaller parts or compress it before transfer, then reassemble or extract it at the destination.
 
 **Download in VS Code**
 
-![Download command in the VS Code Explorer context menu](../images/21_vscode_download_en.png)
+![Download command in the VS Code Explorer context menu](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/21_vscode_download_en.png)
 
 **Upload in VS Code:** Drag the file into the destination folder.
 
@@ -257,7 +257,7 @@ Sign in to your AtomGit account and authorize access before connecting to the en
 
 In the CANNLab Dev Space extension, select an environment and connect to it.
 
-![Open in Current Window action for a running environment](../images/08_vscode_connect_en.png)
+![Open in Current Window action for a running environment](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/08_vscode_connect_en.png)
 
 ### 3.7.3 Manually Close the SSH Connection
 
@@ -265,7 +265,7 @@ In VS Code, click the remote connection indicator in the lower-left corner and s
 
 ![Remote connection indicator in the lower-left corner of VS Code](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/36_vscode_disconnect.png)
 
-![Close Remote Connection command in VS Code](../images/22_vscode_close_remote_en.png)
+![Close Remote Connection command in VS Code](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/22_vscode_close_remote_en.png)
 
 ### 3.7.4 Sign Out of AtomGit
 
@@ -273,10 +273,10 @@ In the CANNLab Dev Space extension, select **Sign Out**.
 
 ![CANNLab Dev Space account entry in the VS Code status bar](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/37_vscode_logout1.png)
 
-![Sign Out button on the AtomGit Sign In tab](../images/38_vscode_logout2_en.png)
+![Sign Out button on the AtomGit Sign In tab](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/38_vscode_logout2_en.png)
 
 ### 3.7.5 Reset the Cloud Environment's SSH Credentials
 
 In the CANNLab Dev Space extension in VS Code, open the menu for the environment and select **Reset SSH Credentials**.
 
-![Reset SSH Credentials command in the CANNLab Dev Space environment menu](../images/39_vscode_reset_ssh_en.png)
+![Reset SSH Credentials command in the CANNLab Dev Space environment menu](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/39_vscode_reset_ssh_en.png)

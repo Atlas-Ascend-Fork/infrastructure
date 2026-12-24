@@ -105,11 +105,11 @@ VS Code connects to the server through Remote-SSH. If the network drops, you may
 
 **【Symptoms】** The SSH connection drops and repeatedly reconnects after initially connecting to the environment.
 
-![Connection error prompt in VS Code](https://raw.gitcode.com/user-images/assets/8739409/b04ac410-3a76-44b6-ba48-2383833f6894/image.png)
+![Connection error prompt in VS Code](../images/17_vscode_connect_err_1.png)
 
 Error log: `ssh: connect to host 127.0.0.1 port 20022: Connection refused`
 
-![SSH connection refused in the VS Code log](https://raw.gitcode.com/user-images/assets/8739409/4a345337-2919-425d-916a-0284490ea76b/image.png)
+![SSH connection refused in the VS Code log](../images/18_vscode_connect_err_2.png)
 
 **【Root Cause】** VS Code does not support connecting to the same environment from multiple computers at the same time.
 
@@ -125,7 +125,7 @@ Error log: `Bad permissions. Try removing permissions for user: \Everyone (S-1-1
 1. Click the gear icon in the lower-left corner of VS Code and open **Settings**.
 2. Search for `remote ssh` and add the path to the SSH configuration file, for example `C:\Users\xxx\.atomgitdevenv\.ssh\config`
 
-![SSH configuration file path in VS Code settings](https://raw.gitcode.com/user-images/assets/8739409/2631ef06-469b-4b20-8559-c4f9ecdf17fd/image.png)
+![SSH configuration file path in VS Code settings](../images/19_vscode_settings.png)
 
 ## 5.4 Other Issues
 
