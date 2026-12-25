@@ -206,7 +206,7 @@ Pre-installed in the cloud development environment, providing:
 | Feature | Description |
 |:---|:---|
 | **Project Creation** | One-click creation of pyasc operators and standard custom operators |
-| **Compilation & Execution** | Visual compilation and execution, supports chip type configuration (A3/A5) |
+| **Compilation & Execution** | Visual compilation and execution, supports chip type configuration (A2/A3) |
 | **Debugging** | Supports DumpTensor debugging, writing data to disk, and visualization |
 | **Anomaly Detection** | Detects code anomalies, supports error location and navigation |
 | **Performance Tuning** | Performance swimlane analysis and result charting |

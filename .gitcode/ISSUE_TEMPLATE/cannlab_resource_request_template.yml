@@ -49,9 +49,7 @@ body:
       options:
         - A2
         - A3
-        - A5 (Atlas 500 A2)
-        - 910B
-        - 950DT
+        - CPU
         - 其他/不记得
     validations:
       required: true

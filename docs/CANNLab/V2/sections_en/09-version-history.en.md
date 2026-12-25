@@ -25,7 +25,7 @@
 
 - **[2026/08/31]** Version 830 released with the following features:
   - Added split-image environments: one CPU + one NPU environment with shared data, enabling CPU development and NPU verification
-  - A5 simulation (CPU) environment default user changed to developer (was root user before version 830)
+  - The default user for the 950 simulation (CPU) environment changed from `root` to `developer`.
   - Enhanced image capabilities: ①Added built-in triton-ascend and tilelang wheel packages; ②Upgraded built-in development plugins; ③ The image preconfigures `user.name` and `user.email` in `~/.gitconfig`, so users do not need to set them manually.
 - **[2026/08/03]** CANNLab new version fully launched:
   - Single-account access: Use CANNLab with your GitCode account without signing in to Huawei Cloud separately.
@@ -54,7 +54,7 @@
 - **[2026/04/30]** April version released with the following features:
   - Image package upgraded to support CANN 9.0.0 official version
   - The image includes the nnal package and now comes with gcc-13 preinstalled.
-- **[2026/04/21]** Added support for A3 environment and A5 simulation environment (CPU), built-in operator development plugin huawei-op-devtools-vscode-plugin updated to version 1.2.9
+- **[2026/04/21]** Added support for A3 and 950 simulation (CPU) environments. Updated the built-in operator development plugin huawei-op-devtools-vscode-plugin to version 1.2.9.
 - **[2026/04/14]** CANNLab March version released with the following features:
   - Image package upgraded with built-in npm and tmux tools
   - Added "CANN Package Upgrade" feature

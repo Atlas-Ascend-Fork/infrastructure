@@ -87,13 +87,13 @@ After the environment is created successfully, click **"Connect"** and select a 
 
 After connecting through WebIDE or VS Code, open a terminal to verify the environment.
 
-Run the following command **only in an NPU environment** to view NPU information. Skip this step in a CPU simulation environment.
+Run the following command **only in an NPU environment** to view NPU information. Skip this step in a 950 simulation (CPU) environment.
 
 ```bash
 npu-smi info
 ```
 
-In **both NPU and CPU simulation environments**, run the following commands to check the CANN environment variables and image version.
+In **both NPU and 950 simulation (CPU) environments**, run the following commands to check the CANN environment variables and image version.
 
 ```bash
 # Check CANN environment variables

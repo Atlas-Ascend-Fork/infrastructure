@@ -9,7 +9,7 @@ Developers do not need to install the CANN toolchain locally. They can access th
 | Feature | Description |
 |:---|:---|
 | **Zero-configuration development environment** | Pre-installed with WebIDE, Git, CANN base package (currently v9.0.0 official release), and operator development plugins; ready to use out of the box |
-| **Multiple compute specifications** | Supports A2 and A3 Ascend compute environments, as well as 950 CPU simulation environments |
+| **Multiple compute specifications** | Supports Ascend A2 and A3 compute environments and 950 simulation (CPU) environments |
 | **Dual connection methods** | Supports WebIDE (used directly in the browser) and local VS Code Remote-SSH remote connection |
 | **Data persistence** | Persistent directories `/mnt/workspace` and `/home` retain data after the environment shuts down, protecting code and data |
 | **Free compute quota** | Developers receive an initial quota of 100 free card-hours and can redeem points for additional card-hours. |
@@ -39,4 +39,4 @@ Build AI application scenarios such as RAG retrieval-augmented generation, AI Ag
 | **Core-Hours** | Unit of measurement for CPU compute resources. CPU usage (core-hours) = number of vCPUs × runtime (hours). |
 | **Workspace** | Persistent storage directories mounted at `/mnt/workspace` and `/home` that retain data after the environment shuts down |
 | **NPU Environment** | A computing environment equipped with A2 or A3 Ascend NPU cards |
-| **CPU Simulation Environment** | An ARM CPU-based environment for verifying operator logic and running unit tests without an NPU. |
+| **950 simulation (CPU)** | In this ARM CPU environment, you can verify operator logic and run unit tests without physical NPU hardware. Select CPU when creating the environment. |
