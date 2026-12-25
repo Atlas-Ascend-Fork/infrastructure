@@ -21,19 +21,21 @@
 
    ![CANN Open-Source Organization](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/01_cannlab_portal_en_v2.png)
 
-3. In the left sidebar, select **Your Environments**, then click **New Environment** to create an NPU environment
+3. In the left sidebar, select **Your Environments**, then click **New Environment**.
 
-   ![CANNLab Entry](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/02_cannlab_create_en_v2.png)
+   ![New Environment button in the upper-right corner of the Your Environments page](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/02_cannlab_create_en_v2.png)
 
-   Choose an A2 or A3 environment, then select a template and the NPU specifications you need.
+4. Select **NPU A2** or **NPU A3**, enter an **Instance Name**, then select a template and the NPU specifications.
 
-   ![CANNLab Entry](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/03_cannlab_createnpuenv_en_v2.png)
+   The instance name can contain only letters, digits, and underscores. It cannot start with a digit or exceed 15 characters. For example, you can use `A2_demo`.
 
-   The NPU environment starts automatically after creation. On the **Your Environments** page, you can start, stop, or delete the environment, connect to it, and upgrade its CANN package.
+   ![Environment type, template, and NPU specifications on the New Environment page](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/03_cannlab_createnpuenv_en_v2.png)
 
-   ![CANNLab Entry](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/04_cannlab_trnon_connectenv_en_v2.png)
+5. Review the settings and confirm that you want to create the environment. The NPU environment starts automatically after creation. On the **Your Environments** page, you can start, stop, restart, or delete the environment, connect to it, and upgrade its CANN package.
 
-4. You can create a CPU environment by following the same steps.
+   ![Running NPU environment with Stop, Connect, and More actions on the right](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/04_cannlab_trnon_connectenv_en_v2.png)
+
+To create a CPU environment, select **CPU** in step 4, enter an instance name, select the appropriate template and CPU specifications, and confirm creation.
 
 ### 2.2.2 Use the Environment
 
@@ -58,21 +60,24 @@ After the environment is created successfully, click **"Connect"** and select a 
 >
 > - We recommend using Chrome.
 > - WebIDE supports up to **3** independent windows at a time, but we recommend using only one.
-> - If the page freezes or the connection drops, try stopping the environment and starting it again.
+> - If the page freezes or the connection drops, check your local network and the environment status, then reconnect. If the problem persists, see Section 5.2.
 
 #### 2.2.2.2 Local VS Code Connection
 
 1. Click **Connect**, then select **Visual Studio Code (local)**
-2. The first time you connect, follow the prompts to install the CANNLab Dev Space and Remote - SSH extensions
-3. Click the plugin icon, then click **Sign In** and authorize access with your AtomGit account in the browser.
+2. The first time you open VS Code from the CANNLab web page, VS Code prompts you to install **CANNLab Dev Space** or **Remote - SSH** if either extension is missing. Accept the prompts, and VS Code automatically installs the missing extensions.
+3. Click the **CANNLab Dev Space** icon in the VS Code Activity Bar, click **Sign In**, and authorize access with your AtomGit account in the browser.
 
    ![VS Code Plugin Login](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/07_vscode_login_en.png)
 
-4. After signing in, find the running environment you want to connect to. Click the plug icon to its right (labeled **Open in Current Window** on hover) to connect in the current VS Code window
+4. Find the running environment in the list and click the plug icon (**Open in Current Window**) to start the connection.
 
    ![VS Code Remote Connection](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/08_vscode_connect_en.png)
 
-5. Click the plugin icon -> "Install" -> Select **"Linux"** -> "Trust folder and continue"
+5. Follow any prompts that appear in VS Code:
+
+   - If asked to select the remote host platform, choose **Linux**.
+   - If asked whether you trust the folder, grant trust only if you trust its source and contents. Otherwise, stay in Restricted Mode.
 
 6. After successful connection, you will see the following window:
 
@@ -80,13 +85,18 @@ After the environment is created successfully, click **"Connect"** and select a 
 
 ## 2.3 Verification
 
-After successful connection (whether using WebIDE or VS Code), run the following commands in the terminal to verify the environment:
+After connecting through WebIDE or VS Code, open a terminal to verify the environment.
+
+Run the following command **only in an NPU environment** to view NPU information. Skip this step in a CPU simulation environment.
 
 ```bash
-# View NPU information
 npu-smi info
+```
 
-# View CANN version
+In **both NPU and CPU simulation environments**, run the following commands to check the CANN environment variables and image version.
+
+```bash
+# Check CANN environment variables
 env | grep ASCEND
 
 # View image version

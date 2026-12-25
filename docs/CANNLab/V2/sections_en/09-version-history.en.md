@@ -5,7 +5,7 @@
 - **[2026/11/09]** Version 1107 released with the following features:
   - Environment management supports "restart": resources are not released during restart, enabling self-service recovery within seconds after an "abnormal" environment status
   - Environment management provides environment "collaboration": supports environment sharing and collaborative use via WebIDE access, with up to 5 users
-  - Added idle detection in the image: automatic shutdown after 3 days of inactivity for CPU environments and 30 minutes for NPU environments
+  - Added idle detection to the image. CPU environments shut down automatically after more than 3 days of inactivity, and single-card NPU environments shut down automatically after more than 30 minutes of inactivity.
   - Added the "CANN Resource Monitor" plugin in the image: monitors CPU, memory, and disk of the environment container, with pop-up alerts when thresholds are exceeded to prevent environment failures caused by resource overload
   - Optimized slow downloads of plugins such as CANNWork and Ascend C Toolkits in the WebIDE environment, enabling minute-level updates
   - Limited single-file upload and download sizes in the WebIDE environment (max 80M for download, max 50M for upload)
@@ -34,7 +34,7 @@
 
 ### July 2026
 
-- **[2026/07/22]** Enhanced NPU single-card and CPU image capabilities: ①Added built-in Jupyter functionality, supporting notebook execution
+- **[2026/07/22]** Enhanced NPU single-card and CPU image capabilities: Added built-in Jupyter functionality, supporting notebook execution
 - **[2026/07/04]** A3 NPU environment driver upgraded to HDK25.5.5, mainly fixing A3 graph mode card drop issue and dvpp file access causing container restart issue
 
 ### June 2026

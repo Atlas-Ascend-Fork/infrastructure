@@ -80,9 +80,9 @@
     - [5.2 WebIDE 连接类问题](#52-webide-连接类问题)
       - [Q1：页面隔一段时间，提示："网络不稳定，webide恢复中，请稍后（28秒）"](#q1页面隔一段时间提示网络不稳定webide恢复中请稍后28秒)
       - [Q2：使用过程中，页面突然提示："WebIDE环境准备中，大约需要1-2分钟，请您耐心等待"](#q2使用过程中页面突然提示webide环境准备中大约需要1-2分钟请您耐心等待)
-      - [Q3：页面弹窗报"连接错误"，报错："云开发环境网络连接不稳定，您可以再次尝试连接（或者重启）以恢复连接。"](#q3页面弹窗报连接错误报错云开发环境网络连接不稳定您可以再次尝试连接或者重启以恢复连接)
+      - [Q3：WebIDE 提示网络连接不稳定或连接被抢占](#q3webide-提示网络连接不稳定或连接被抢占)
     - [5.3 VS Code 连接类问题](#53-vs-code-连接类问题)
-      - [Q1：VS Code 隔一段时间不操作会断连，且需要再次进行 AtomGit 授权](#q1vs-code-隔一段时间不操作会断连且需要再次进行-atomgit-授权)
+      - [Q1：VS Code 断连后如何重连？何时需要通过 AtomGit 重新授权？](#q1vs-code-断连后如何重连何时需要通过-atomgit-重新授权)
       - [Q2: VS Code 无法连接排查思路](#q2-vs-code-无法连接排查思路)
       - [Q3: Could not establish connection（多台电脑同时连接）](#q3-could-not-establish-connection多台电脑同时连接)
       - [Q4: Could not establish connection（Bad permissions）](#q4-could-not-establish-connectionbad-permissions)
@@ -182,19 +182,21 @@ CANNLab 是 CANN 社区推出的提供 NPU 算力资源的一站式云开发平�
 
    ![CANN 开源组织](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/01_cannlab_portal_v2.png)
 
-3. 在左侧导航栏选择 **我的环境**，然后点击 **新建环境** 创建 NPU 环境
+3. 在左侧导航栏选择 **我的环境**，点击 **新建环境**。
 
-   ![CANNLab 入口](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/02_cannlab_create_v2.png)
+   ![“我的环境”页面右上角的“新建环境”按钮](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/02_cannlab_create_v2.png)
 
-   根据需要选择 A2 或者 A3 环境，选择模板和 NPU 规格。
+4. 选择 **NPU A2** 或 **NPU A3**，填写 **实例名称**，然后选择模板和 NPU 规格。
 
-   ![CANNLab 入口](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/03_cannlab_createnpuenv_v2.png)
+   实例名称只能包含字母、数字和下划线，不能以数字开头，长度不超过 15 个字符，例如 `A2_demo`。
 
-   NPU 环境创建后会自动启动。您可以在 **我的环境** 页面执行开机、关机、连接、升级 CANN 包和删除操作。
+   ![新建环境时选择环境类型、模板和 NPU 规格](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/03_cannlab_createnpuenv_v2.png)
 
-   ![CANNLab 入口](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/04_cannlab_trnon_connectenv_v2.png)
+5. 核对配置信息，确认创建环境。NPU 环境创建后会自动启动。您可以在 **我的环境** 页面执行开机、关机、重启、连接、升级 CANN 包和删除操作。
 
-4. 您也可以按相同的步骤创建 CPU 环境。
+   ![运行中的 NPU 环境及右侧的“关机”“连接”和“更多”操作](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/04_cannlab_trnon_connectenv_v2.png)
+
+如需创建 CPU 环境，请在第 4 步选择 **CPU**，填写实例名称并选择相应的模板和 CPU 规格，然后确认创建。
 
 #### 2.2.2 使用环境
 
@@ -219,21 +221,24 @@ CANNLab 是 CANN 社区推出的提供 NPU 算力资源的一站式云开发平�
 >
 > - 推荐使用 Chrome 浏览器
 > - WebIDE 支持同时开启最多 **3 个**独立工作窗口，但不推荐开启多个工作窗口
-> - 如遇到页面卡住或连接断开，可尝试关机再开机恢复环境
+> - 如遇页面卡住或连接断开，请先检查本地网络和环境状态，再尝试重新连接。若仍无法连接，请参见 5.2 节。
 
 ##### 2.2.2.2 本地 VS Code 连接
 
 1. 点击 **连接**，然后选择 **Visual Studio Code（本地）**
-2. 首次使用需安装 CANNLab Dev Space 和 Remote - SSH 插件，根据提示安装即可
-3. 点击插件图标 -> "登录"，在浏览器中选择 AtomGit 账号授权
+2. 首次从 CANNLab 网页跳转到本地 VS Code 时，如果 **CANNLab Dev Space** 或 **Remote - SSH** 扩展尚未安装，VS Code 会提示安装。只需按提示同意安装，VS Code 就会自动安装缺少的扩展。
+3. 在 VS Code 左侧活动栏中点击 **CANNLab Dev Space** 图标，点击 **登录**，然后在浏览器中使用 AtomGit 账号完成授权。
 
    ![VS Code 插件登录界面](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/07_vscode_login.png)
 
-4. 登录后，在环境列表中找到要连接的运行中环境，点击该环境右侧的插头图标（悬浮提示为「在当前窗口中连接...」），即可在当前 VS Code 窗口中连接该环境
+4. 在环境列表中找到要连接的运行中环境，点击右侧的插头图标（**在当前窗口中连接**）发起连接。
 
    ![VS Code 远程连接](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/08_vscode_connect.png)
 
-5. 点击插件图标 -> "安装" -> 选择 **"Linux"** -> "信任文件夹并继续"
+5. 连接时，按 VS Code 显示的提示操作：
+
+   - 如果提示选择远程主机的平台，请选择 **Linux**。
+   - 如果提示是否信任该文件夹，请仅在确认文件夹来源和内容可信后选择信任。否则，请保持受限模式。
 
 6. 连接成功后，即可看到如下窗口：
 
@@ -241,13 +246,18 @@ CANNLab 是 CANN 社区推出的提供 NPU 算力资源的一站式云开发平�
 
 ### 2.3 验证结果
 
-连接成功后（无论使用 WebIDE 还是 VS Code），可在终端中执行以下命令验证环境：
+通过 WebIDE 或 VS Code 连接成功后，在终端中验证环境。
+
+**仅在 NPU 环境中**执行以下命令查看 NPU 信息。CPU 仿真环境请跳过此步骤。
 
 ```bash
-# 查看 NPU 信息
 npu-smi info
+```
 
-# 查看 CANN 版本
+**NPU 环境和 CPU 仿真环境**均可执行以下命令，查看 CANN 环境变量和镜像版本。
+
+```bash
+# 查看 CANN 环境变量
 env | grep ASCEND
 
 # 查看镜像版本
@@ -260,12 +270,12 @@ cat /home/developer/image-version.txt
 
 #### 3.1.1 环境提供的算力规格
 
-| 资源类型 | 芯片型号 | 规格选项 | 使用时长 | 说明 |
+| 资源类型 | 芯片型号 | 规格选项 | 初始算力额度 | 说明 |
 |:---|:---|:---|:---|:---|
-| **NPU (A2)** | 昇腾 A2 | 1卡：16vCPUs/32GiB | 100卡时 | 通用 NPU 算力 |
+| **NPU (A2)** | 昇腾 A2 | 1卡：16vCPUs/32GiB | 100 卡时（与 A3 共享） | 通用 NPU 算力 |
 | | | 1卡：32vCPUs/32GiB | | |
 | | | 8卡：192vCPUs/1536GiB | | |
-| **NPU (A3)** | 昇腾 A3 | 1卡：40vCPUs/240GiB | 100卡时 | 高配 NPU 算力 |
+| **NPU (A3)** | 昇腾 A3 | 1卡：40vCPUs/240GiB | 100 卡时（与 A2 共享） | 高配 NPU 算力 |
 | | | 8卡：320vCPUs/1920GiB | | |
 | **CPU (ARM)** | 鲲鹏 | 16vCPUs/32GiB | 720核时 | 仅支持 ARM，不支持 x86 |
 | | | 32vCPUs/64GiB | | |
@@ -274,17 +284,17 @@ cat /home/developer/image-version.txt
 
 **NPU 环境：**
 
-- 总计 100 卡时，消耗完将**自动关机**并释放资源
+- A2 和 A3 环境共享总计 100 卡时的初始额度。卡时耗尽后，环境将**自动关机**并释放资源。
 - 算力消耗以卡时为单位。例如，100 卡时的额度可供 8 卡环境运行最多 12.5 小时。
-- 卡时不足时，可参与 CANN 社区任务赚积分兑换算力（100 积分 = 1 卡时）
-- **环境开机即消耗算力，建议不用时及时关机或删除**
+- 卡时不足时，可通过参与 CANN 社区任务赚取积分兑换算力（100 积分 = 1 卡时）
 
 **CPU 环境：**
 
-- 总计 720 核时，消耗完将**自动关机**并释放资源
+- 总计 720 核时，核时消耗完将**自动关机**并释放资源
 - 算力消耗以"核时"为单位，如创建 16vCPUs 环境，最多可用 45 小时
-- **环境开机即消耗算力，建议不用时及时关机或删除**
 
+> **关机与删除：** NPU 和 CPU 环境开机后分别消耗卡时和核时。暂时不用时，请保存工作并及时关机。删除环境后，所有数据都将无法恢复。请确认不再需要该环境并备份重要数据后，再删除环境。
+>
 > **额度耗尽后的数据保留：** 卡时或核时耗尽触发自动关机后，`/mnt/workspace` 和 `/home` 中的数据会保留，非持久化目录中的数据会被清除。
 >
 > **注意：** CANNLab 的 CPU 和 NPU 环境均不支持 Docker in Docker（DinD），即不支持在环境内启动 Docker 服务并运行其他容器。请直接在 CANNLab 环境中编写、编译和调试代码。
@@ -292,7 +302,7 @@ cat /home/developer/image-version.txt
 #### 3.1.3 环境申请限制
 
 - NPU 和 CPU 资源**可各申请一个**
-- NPU 资源类型（A2/A3）不支持直接切换，需关机、删除后重新创建
+- A2 和 A3 之间不支持直接切换。如需切换，请先备份重要数据，再关机并删除当前环境，然后创建所需类型的环境。
 - **注意：环境删除时，`/mnt/workspace` 和 `/home` 数据不会保存**
 
 #### 3.1.4 闲时环境自动关机
@@ -304,6 +314,8 @@ cat /home/developer/image-version.txt
 - **单卡 NPU 环境：** 持续空闲超过 **30 分钟**。
 - **CPU 环境：** 持续空闲超过 **3 天（72 小时）**。
 
+> **8 卡 NPU 环境不支持闲时自动关机。** 暂时不用时，请保存工作并手动关机，以免继续消耗卡时。
+
 - **数据保留：** 自动关机后，`/mnt/workspace` 和 `/home` 目录下已保存的数据持久化保留，其他目录数据丢失。
 - **再次使用：** 在 CANNLab 环境列表中找到对应环境，点击 **“开机”**，待环境启动后重新连接使用。
 
@@ -313,21 +325,19 @@ cat /home/developer/image-version.txt
 
 CANNLab 环境存在以下状态：
 
-| 状态 | 说明 | 是否消耗卡时 |
+| 状态 | 说明 | 是否消耗算力额度（卡时或核时） |
 |:---|:---|:---|
 | **运行中** | 环境正在运行，可进行开发操作 | 是 |
 | **关机** | 环境已停止，`/mnt/workspace` 和 `/home` 数据保留 | 否 |
-| **休眠** | 长时间无操作自动挂起，数据保留 | 否 |
-| **异常** | 环境本身存在异常，或者算力资源已分配完。建议稍后关机再开机重试 | 否 |
+| **异常** | 若环境发生故障且 **重启** 可用，请优先尝试重启。若提示算力资源不足，请稍后重试。 | 否 |
 | **已删除** | 环境已销毁，数据不可恢复 | - |
 
 **操作说明：**
 
 - **关机**：手动关机和额度耗尽触发的自动关机均会释放算力资源。`/mnt/workspace` 和 `/home` 中的数据会保留，非持久化目录中的数据会被清除。
-- **开机**：重新启动已关机或休眠的环境。
+- **开机**：启动已关机的环境。关机后再开机需要重新分配算力资源。
+- **重启**：重启期间保留已分配的算力资源。请先保存工作，再在 **我的环境** 页面找到目标环境并选择 **重启**。待环境恢复为 **运行中** 后重新连接。
 - **删除**：彻底销毁环境。**删除后所有数据不可恢复**，请提前备份或 Push 代码至 Git 仓库。
-
-
 
 ### 3.3 环境数据
 
@@ -360,7 +370,6 @@ CANNLab 环境存在以下状态：
 
 **VS Code 上传：** 直接把文件拖动到对应目录即可。
 
-
 ### 3.4 代码工程管理
 
 #### 3.4.1 代码自动拉取
@@ -369,13 +378,12 @@ CANNLab 环境存在以下状态：
 
 #### 3.4.2 Git 免密操作
 
-平台基于 AtomGit 账号绑定自动完成 SSH 公私钥配置，`git clone` / `git push` 全程免密。
+CANNLab 根据绑定的 AtomGit 账号自动配置 SSH 密钥。使用仓库的 SSH 地址时，你可以通过 `git clone` 免密克隆有读取权限的仓库。若对目标分支有写入权限，还可以通过 `git push` 免密推送代码。
 
 #### 3.4.3 切换工程目录
 
 - WebIDE：文件（File）-> 打开项目（Open Project）-> 选择对应仓库目录
 - VS Code：文件（File）-> 打开文件夹（Open Folder）-> 选择对应仓库目录
-
 
 #### 3.4.4 分支管理
 
@@ -401,7 +409,7 @@ cat /home/developer/image-version.txt
 
 | 场景 | 操作方式 |
 |:---|:---|
-| 需要全新环境 | 关机 -> 删除环境 -> 重新创建（注意备份数据） |
+| 需要全新环境 | 先备份重要数据，再关机并删除当前环境，然后创建新环境。 |
 | 仅升级 CANN 包 | 使用"CANN包升级"按钮 |
 | 仅升级算子插件 | 在"扩展"中搜索插件名称更新 |
 
@@ -413,18 +421,18 @@ CANN 软件包是昇腾 AI 处理器的核心软件栈，已预装在环境中�
 
 ##### 3.5.3.1 查询 CANN 版本
 
-CANN 包安装路径为 `/home/developer/Ascend`（注意：区别于自行安装的默认路径 `/usr/local/Ascend`）。
+CANNLab 预装的 CANN 位于 `/home/developer/Ascend`。手动安装 CANN 9.0.0 时，root 用户的默认安装目录为 `/usr/local/Ascend`，非 root 用户的默认安装目录为 `${HOME}/Ascend`。以下示例以预装的 CANN 为准。
 
-**方式一：查询环境变量**
-
-```bash
-env | grep ASCEND
-```
-
-**方式二：查看版本文件**
+请查看版本信息文件，确认具体版本号。
 
 ```bash
 cat /home/developer/Ascend/ascend-toolkit/latest/opp/version.info
+```
+
+如需检查当前终端的 CANN 环境变量，请执行以下命令。输出中的路径可能包含 `latest`，因此不能仅凭环境变量确定版本号。
+
+```bash
+env | grep ASCEND
 ```
 
 ##### 3.5.3.2 升级 CANN 版本
@@ -444,7 +452,14 @@ cd /home/developer/.cann
 
 **方式二：手动安装**
 
-通过 WebIDE 或 VS Code 连接后，在终端中可手动下载安装。
+1. 通过 WebIDE 或 VS Code 连接 CANNLab 环境，在远程终端执行 `uname -m`，确认环境的 CPU 架构。
+2. 在[昇腾社区 CANN 下载页面](https://www.hiascend.com/zh/cann/download)选择目标版本，获取与 CPU 架构匹配的 Toolkit 安装包。如果需要安装算子包，请选择与目标芯片和 Toolkit 版本匹配的算子包。
+3. 将安装包上传到 CANNLab 环境，按目标版本的安装指南安装软件包并配置环境变量。以 CANN 9.0.0 为例，请参见 [CANN 9.0.0 安装指南](https://www.hiascend.com/doc_center/source/zh/CANNCommunityEdition/900/softwareinst/instg/instg_0054.html)。
+4. 检查安装信息文件中的 `version` 字段，确认版本号与目标版本一致。以下命令适用于非 root 用户将 CANN 9.0.0 安装到默认目录的情况。如果使用了自定义目录，请将 `${HOME}/Ascend` 替换为实际安装目录。
+
+   ```bash
+   cat "${HOME}/Ascend/cann/$(uname -m)-linux/ascend_toolkit_install.info"
+   ```
 
 除了 CANN 软件包，镜像中还预装了多种开发辅助工具，用于提升算子开发、性能调优等场景的效率。
 
@@ -501,7 +516,6 @@ cd /home/developer/.cann
 
 连接到环境后，左侧栏"扩展"中搜索 "CANNBot Toolkit"，在搜索到的 "CANNBot Toolkit" 插件上如果有"更新"图标，说明发布了新版本，在插件详情页面更新版本。为了简化操作，建议在插件详情页面勾选"自动更新"选项，后续插件将静默升级。
 
-
 ### 3.6 环境驱动版本查看与升级
 
 #### 3.6.1 查询驱动版本
@@ -516,10 +530,9 @@ cat /usr/local/Ascend/driver/version.info | grep Version
 
 暂不支持个人对环境的驱动版本升级，由平台统一规划。
 
-
 ### 3.7 VS Code 连接基本使用
 
-CANNLab 支持通过本地 VS Code 远程连接云开发环境，需要安装 **CANNLab Dev Space** 和 **Remote-SSH** 插件。
+您可以通过本地 VS Code 连接 CANNLab 环境。首次从 CANNLab 网页跳转到本地 VS Code 时，如果 **CANNLab Dev Space** 或 **Remote - SSH** 扩展尚未安装，VS Code 会提示安装。只需按提示同意安装，VS Code 就会自动安装缺少的扩展。
 
 #### 3.7.1 登录 AtomGit 账号
 
@@ -541,18 +554,19 @@ CANNLab 支持通过本地 VS Code 远程连接云开发环境，需要安装 **
 
 #### 3.7.4 退出 AtomGit 账号登录
 
-在 CANNLab Dev Space 插件中选择退出登录。
+1. 在 VS Code 底部状态栏中，点击显示当前用户名的 **CANNLab Dev Space** 账号入口。
 
-![退出登录1](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/37_vscode_logout1.png)
+   ![VS Code 底部状态栏中的 CANNLab Dev Space 账号入口](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/37_vscode_logout1.png)
 
-![退出登录2](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/38_vscode_logout2.png)
+2. 在打开的 **AtomGit Dev Space 登录** 页签中，点击 **退出登录**。
+
+   ![AtomGit Dev Space 登录页签中的退出登录按钮](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/38_vscode_logout2.png)
 
 #### 3.7.5 重置云环境的SSH凭据
 
 在 VS Code 的 CANNLab Dev Space 插件中，打开对应环境的菜单，选择「重置 SSH 凭据」。
 
 ![重置SSH凭据](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/39_vscode_reset_ssh.png)
-
 
 ## 4. AI 工作台
 
@@ -579,9 +593,9 @@ AI 工作台直接使用 CANNLab 的环境和目录。使用前，先在 CANNLab
 
 **界面**
 
-进入会话后，界面分为左侧、中间、右侧和底部四个区域。
+会话界面分为左、中、右三栏，任务输入框位于中间栏底部。
 
-![AI 工作台会话界面：左侧项目与会话、中间对话、右侧文件区、底部输入框](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/47_ai_workbench_interface.png)
+![AI 工作台会话界面：左栏显示项目和会话，中间栏显示对话和底部的任务输入框，右栏显示文件](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/47_ai_workbench_interface.png)
 
 | 区域 | 内容 |
 |:---|:---|
@@ -608,14 +622,14 @@ AI 工作台当前为白名单开放，暂未提供外部自助申请通道。�
 
 | 条件 | 说明 |
 |:---|:---|
-| GitCode 账号 | 已登录 |
-| 白名单 | GitCode 用户名已开通 |
+| AtomGit 账号 | 已登录 |
+| 白名单 | AtomGit 用户名已加入白名单 |
 | CANNLab 环境 | 已创建并处于**运行中** |
 | 工作台服务 | 已在环境终端中安装并启动 |
 
 **操作步骤**
 
-1. 登录 GitCode 账号，并确认 GitCode 用户名已开通白名单。
+1. 登录 AtomGit 账号，确认你的用户名已加入白名单。
 2. 进入 CANNLab **我的环境**，创建环境并等待状态变为**运行中**。
 
    完成后，**我的环境**列表中该环境显示为**运行中**。
@@ -631,8 +645,6 @@ AI 工作台当前为白名单开放，暂未提供外部自助申请通道。�
 4. 完成后，终端提示服务已在后台启动。
 
    ![终端中启动 AI 工作台服务](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/42_ai_workbench_start_service.png)
-
-5. 在 CANNLab 左侧导航点击 **AI 工作台**。
 
 ### 4.3 快速入门
 
@@ -656,13 +668,15 @@ AI 工作台当前为白名单开放，暂未提供外部自助申请通道。�
 
 4. 在输入框上方选择一个 Agent。本节以 **Claude Code** 为例。
 
-5. 在输入框中用自然语言描述任务，然后点击输入框右下角的发送按钮。
+5. 在输入框中描述任务。你可以直接复制下面的示例提示词。
 
-   完成后，页面会进入会话，Agent 开始执行任务。
+   > 简单介绍一下本项目，并生成一份总结。
+
+   点击输入框右下角的发送按钮。页面进入会话后，Agent 开始执行任务。
 
    ![输入任务并发送](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/45_ai_workbench_first_task.png)
 
-6. 在对话中查看执行过程和结果；右侧切换到 **变更** 可以查看文件改动。
+6. 在对话中查看执行过程和结果。本例中，Agent 介绍了项目的用途和目录结构，并生成了总结文件 `PROJECT_SUMMARY.md`。点击右侧的 **变更** 页签，选择该文件即可查看新增内容。
 
    ![查看执行结果和文件变更](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/46_ai_workbench_task_result.png)
 
@@ -717,11 +731,11 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 1. 在 **技能** 页右上角点击 **添加技能**。
 2. 在弹出的 **上传技能** 窗口中选择上传方式：
    - **本地上传**：拖入或选择技能包，点击 **下一步**，按提示完成文件预览和基本信息。
-   - **代码仓导入**：填写 GitCode 仓库地址，点击 **读取仓库**，按提示完成文件预览和基本信息。
+   - **代码仓导入**：在“从 GitCode 导入”区域填写 AtomGit 公开仓库的地址，点击 **读取仓库**，按提示预览文件并填写基本信息。
 
    ![本地上传技能包](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/55_ai_workbench_skill_upload_local.png)
 
-   ![从 GitCode 代码仓导入技能](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/56_ai_workbench_skill_upload_repo.png)
+   ![从 AtomGit 公开仓库导入技能](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/56_ai_workbench_skill_upload_repo.png)
 
 3. 上传完成后，技能会出现在 **我的** 中，可以直接使用；提交审核并批准后，其他用户也能使用。
 
@@ -763,17 +777,17 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 
 1. 点击右侧的 **文件** 页签。
 2. 在文件树中展开目录，点击文件。
-3. 右侧会显示文件内容；点击右上角的放大图标可以放大查看，点击 **文件列表** 返回文件树。
+3. 在 **文件** 页签中直接查看文件内容。点击右上角的放大图标可放大查看，点击 **文件列表** 可返回文件树。
 
 在 **按文件名搜索** 中输入文件名，可以快速定位文件。如果文件列表没有及时更新，点击右上角的 **刷新**。
 
 ![右侧文件树](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/58_ai_workbench_file_tree.png)
 
-![文件内容预览](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/59_ai_workbench_file_preview.png)
+![在文件页签中查看 CHANGELOG.md 的内容](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/59_ai_workbench_file_preview.png)
 
 **预览 HTML 和图片**
 
-**预览** 页签仅对 HTML 和图片类型文件开放。在 **文件** 页签中查看这类文件时，会显示预览按钮；点击后跳转到 **预览** 页签。
+**预览** 页签仅支持 HTML 文件和图片。在 **文件** 页签中打开这类文件后，点击预览按钮即可切换到 **预览** 页签。查看普通文本或代码时，直接在 **文件** 页签中阅读即可。各类文件的大小限制见 4.8 节。
 
 **查看变更**
 
@@ -855,10 +869,11 @@ AI 工作台会根据所选 CANNLab 环境的规格自动选择资源限制档�
 |:---|:---|:---|
 | 数据目录总配额 | 每个环境 30 GB | 包含上传 10 GB、技能 10 GB、日志 500 MB |
 | 单文件上传 | 8 MB | |
-| 浏览器预览 | 文本/代码 2 MB；图片 8 MB；其他二进制 4 MB | 超出时不预览 |
+| 文件内容查看 | 文本和代码 2 MB，图片 8 MB，其他二进制文件 4 MB | 单个文件超过对应上限时，浏览器不显示其内容 |
+| **预览** 页签 | 仅支持 HTML 文件和图片 | 从 **文件** 页签点击预览按钮进入，操作见 4.6 节 |
 | 磁盘剩余空间 | 低于 10 GB | 拒绝新的上传、技能安装或大文件写入 |
 | 空闲会话回收 | 5 分钟 | 子代理完成后立即回收 |
-| 白名单 | 按 GitCode 用户名开通 | 暂未提供外部自助申请通道 |
+| 白名单 | 按 AtomGit 用户名开通 | 暂未提供外部自助申请通道 |
 
 同一环境下的多个页签共享上述并发配额。
 
@@ -911,69 +926,72 @@ CANNLab 环境中没有安装或启动 AI 工作台服务。
 
 - 如果使用了代理或 VPN，**请暂时关闭后重试**，确认连接是否恢复。
 - 尝试更换网络环境（如从 Wi-Fi 切换到有线网络，或切换到手机热点测试）
-- 如果以上方法均无法解决，请通过[问题反馈](#61-问题反馈)提交当前页面的 URL 和报错截图。
+- 如果以上方法均无法解决，请通过[问题反馈](https://gitcode.com/org/cann/cannlab/docs/issue-feedback)提交当前页面的 URL 和报错截图。
 
 #### Q2：使用过程中，页面突然提示："WebIDE环境准备中，大约需要1-2分钟，请您耐心等待"
 
 ![WebIDE环境准备中](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/11_webide_preparing.png)
 
-**【问题原因】**
-执行高负载任务导致 CPU 或内存被打满，codearts-server 进程被 kill，WebIDE 无法正常连接。
+**【可能原因】**
+高负载任务可能耗尽 CPU 或内存资源，导致 `codearts-server` 进程退出，WebIDE 无法连接。
 
 **【问题排查】**
 
-- 请使用浏览器 F12 打开，点击 "Network" 页签，F5 刷新页面，确认：shim 接口是否为 pending 状态，无法调用。
+先检查本地网络，并在 **我的环境** 页面确认环境处于 **运行中** 状态。若环境已关机或状态异常，请按 3.2 节的说明处理后重试。
+
+如果页面仍停留在准备状态，请按 F12 打开浏览器开发者工具，选择 **Network** 页签，按 F5 刷新页面，检查 `shim` 请求是否一直处于 `Pending` 状态。
 
 ![shim接口pending状态](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/12_webide_network_pending.png)
 
-- 尝试使用 VS Code 进行连接，若连接成功，说明是 codearts-server 进程被 kill，可通过以下方式恢复。
-- 如果 VS Code 也无法连接，请通过[问题反馈](#61-问题反馈)提交当前页面的 URL 和报错截图，以便排查服务端问题。
+尝试使用 VS Code 连接同一环境。如果 VS Code 也无法连接，请跳过下方的服务进程检查，按 5.3 节 Q2 中“WebIDE 和 VS Code 均无法连接”的步骤排查。
+
+如果 VS Code 连接成功，请在远程终端中执行以下命令，检查 WebIDE 服务进程：
+
+```bash
+ps -ef | grep '[c]odearts-server'
+```
+
+- 如果命令没有输出且未显示错误，说明未找到 `codearts-server` 进程。请按下方任一方法恢复服务。
+- 如果服务进程仍在运行，请勿重复启动。若 WebIDE 仍无法连接，请通过[问题反馈](https://gitcode.com/org/cann/cannlab/docs/issue-feedback)提交脱敏后的页面 URL 和报错截图。
 
 **【恢复手段】**
 
-- 方法一：通过 VS Code 的 SSH 终端手动拉起该进程
+- 方法一：在 VS Code 的远程终端中手动启动服务。
 
   ```bash
   ~/codearts/bin/codearts-server --without-connection-token --locale zh-cn --port 8888 --host 127.0.0.1 >~/code-server.log 2>&1 &
   ```
 
-  确认进程启动成功：
+  再次执行上面的进程检查命令。确认 `codearts-server` 进程正在运行后，刷新 WebIDE 页面。如果进程未启动，请查看启动日志 `~/code-server.log`。
 
-  ```bash
-  ps -ef | grep codearts-server
-  ```
+- 方法二：如果环境支持 **重启**，请先保存工作，再按 3.2 节的说明重启环境。待服务启动后，重新连接 WebIDE。
 
-  确认进程启动成功后，刷新页面即可恢复。
-- 方法二：环境关机、再开机后可自动拉起该进程
+#### Q3：WebIDE 提示网络连接不稳定或连接被抢占
 
-
-#### Q3：页面弹窗报"连接错误"，报错："云开发环境网络连接不稳定，您可以再次尝试连接（或者重启）以恢复连接。"
+**网络连接不稳定**
 
 ![网络连接不稳定](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/14_webide_conn_error.png)
 
-**【解决思路】**
+1. 检查本地网络连接，网络恢复稳定后点击 **重新连接**。
+2. 如果仍无法连接，请退出 AtomGit 账号并重新登录，然后重新进入 CANNLab 并连接 WebIDE。
 
-1. 检查网络访问环境，确认满足平台的网络访问要求
-2. 点击"重新连接"，尝试恢复连接
-3. 可能是 AtomGit 缓存失效或被清理，可尝试退出 AtomGit 账号并重新登录，然后重新进入 CANNLab 平台。
-4. 如果仍无法恢复连接，请通过[问题反馈](#61-问题反馈)报告此故障。
+**连接被抢占**
 
 ![WebIDE 连接被抢占提示](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/13_webide_preempted.png)
 
+检查是否有多个浏览器窗口或标签页连接到同一环境。保存工作后，关闭不再使用的 WebIDE 窗口或标签页，在保留的窗口中点击 **重新连接**。
+
+如果按对应步骤操作后仍无法连接，请通过[问题反馈](https://gitcode.com/org/cann/cannlab/docs/issue-feedback)报告故障。
+
 ### 5.3 VS Code 连接类问题
 
-#### Q1：VS Code 隔一段时间不操作会断连，且需要再次进行 AtomGit 授权
+#### Q1：VS Code 断连后如何重连？何时需要通过 AtomGit 重新授权？
 
-**【问题现象】**
-VS Code 断连后重新连接时需要跳转 AtomGit 进行登录授权。
+CANNLab Dev Space 的 **24 小时** 闲时限制仅适用于插件的登录状态。即使插件仍处于登录状态，网络中断或环境关机也会导致 SSH 连接断开。
 
-**【问题原因】**
-VS Code 通过 remote-ssh 连接服务器，网络断开会导致需要重新连接。开发者插件有闲时自动退出登录功能，当前闲时时间为 24 小时，只要 24 小时内有操作，原则上不会断开。
-
-**【解决思路】**
-
-- 如果 VS Code 频繁断连，排查是否存在网络抖动，如电脑休眠、代理网络不稳定等
-- 如果断连后重新连接还需跳转 AtomGit 登录，确认插件是否为最新版本，旧版本闲时时间为 2 小时
+1. **检查环境状态**。在 CANNLab 的 **我的环境** 页面查看环境是否正在运行。如果环境因空闲自动关机，请点击 **开机**，待环境启动后再连接。闲时自动关机规则见 3.1.4 节。
+2. **恢复 SSH 连接**。如果环境正在运行，请检查电脑是否刚从休眠中恢复、网络或代理连接是否稳定，然后在 CANNLab Dev Space 中重新连接该环境。
+3. **按提示重新授权**。插件连续 24 小时无操作后会自动退出登录。如果重连时提示登录，请使用 AtomGit 账号重新登录并授权。如果仅空闲 2 小时就需要重新登录，请检查插件是否有可用更新。旧版本的闲时限制为 2 小时。
 
 #### Q2: VS Code 无法连接排查思路
 
@@ -983,30 +1001,35 @@ VS Code 通过 remote-ssh 连接服务器，网络断开会导致需要重新连
 
 ![WebSocket 连接握手超时提示](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/16_vscode_websocket_error2.png)
 
-
 **【解决思路】**
 
-1. 确认是否为首次使用，首次使用需检查 CANNLab Dev Space 插件和 Remote-SSH 配置
-2. 若非首次使用：
-   - 尝试主动断开 SSH 并重新连接（参考 3.7.3）
-   - 使用 WebIDE 连接，若 WebIDE 也无法连接，尝试环境关机再开机
-   - 如果 WebIDE 可以连接，说明环境正常。请通过[问题反馈](#61-问题反馈)提交 VS Code 的连接错误日志。
-3. 若以上方式均无效，尝试卸载 Remote-SSH 插件后重新连接
+先检查本地网络，并在 **我的环境** 页面确认环境处于 **运行中** 状态。若环境已关机或状态异常，请按 3.2 节的说明处理后重试。然后尝试使用 WebIDE 连接同一环境。
+
+**WebIDE 和 VS Code 均无法连接**
+
+1. 如果环境仍无法访问且 **重启** 可用，请在确认可以中断当前任务后，按 3.2 节的说明重启环境。若已尝试重启，无需重复操作。
+2. 待环境恢复为 **运行中** 后，分别重试 WebIDE 和 VS Code。若两者仍无法连接或环境无法恢复，请通过[问题反馈](https://gitcode.com/org/cann/cannlab/docs/issue-feedback)提供环境状态、页面 URL、报错截图及可获取的日志。提交前请按 6.1 节的说明脱敏。
+
+**仅 VS Code 无法连接**
+
+1. 首次连接时，请按 2.2.2.2 节检查 CANNLab Dev Space 和 Remote - SSH 扩展的安装及授权。若此前连接成功，请先关闭远程连接（见 3.7.3 节），再重新连接。
+2. 如果仍无法连接，请在本地 VS Code 中按 `F1` 打开命令面板，执行 `Remote-SSH: Show Log`，复制本次连接失败时的错误日志。
+3. 可尝试重新安装 Remote - SSH 扩展，确认扩展已启用后再连接。
+4. 如果问题仍未解决，请按 6.1 节的说明对日志脱敏，再通过[问题反馈](https://gitcode.com/org/cann/cannlab/docs/issue-feedback)提交相关日志，并说明 WebIDE 可以连接同一环境。
 
 #### Q3: Could not establish connection（多台电脑同时连接）
 
 **【问题现象】** 环境连接成功后，SSH 连接中断并反复重连。
 
-![连接错误提示](./images/17_vscode_connect_err_1.png)
+![连接错误提示](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/17_vscode_connect_err_1.png)
 
 日志报错：`ssh: connect to host 127.0.0.1 port 20022: Connection refused`
 
+![日志报错](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/18_vscode_connect_err_2.png)
 
-![日志报错](./images/18_vscode_connect_err_2.png)
+**【可能原因】** 多台电脑同时通过 CANNLab Dev Space 连接同一环境时，SSH 连接可能中断或反复重连。仅凭 `Connection refused` 无法确定是否存在多台电脑同时连接的情况。
 
-**【问题原因】** VS Code 不支持多台电脑同时连接同一环境。
-
-**【解决思路】** 关闭其中一台电脑的连接即可。
+**【解决思路】** 如果其他电脑也连接了该环境，请在其他电脑上关闭远程连接（见 3.7.3 节），仅在当前电脑上重新连接。如果没有其他电脑连接，或断开其他连接后问题仍然存在，请按本节 Q2 排查。
 
 #### Q4: Could not establish connection（Bad permissions）
 
@@ -1015,29 +1038,48 @@ VS Code 通过 remote-ssh 连接服务器，网络断开会导致需要重新连
 
 **【解决思路】**
 
-1. 点击 VS Code 左下角齿轮设置按钮，进入设置
-2. 搜索 `remote ssh`，添加 config 文件路径，如 `C:\Users\xxx\.atomgitdevenv\.ssh\config`
+1. 在本地 VS Code 中，点击左下角的齿轮图标，打开**设置**。
+2. 在**用户**设置中搜索 `@id:remote.SSH.configFile`，找到 **Remote.SSH: Config File**。
+3. 对照报错日志中的文件路径，确认 VS Code 使用的是 CANNLab Dev Space 生成的 SSH 配置文件。
+   - 如果路径不符，请在该设置项中填写正确的绝对路径，然后重新连接。例如，Windows 用户可填写 `C:\Users\xxx\.atomgitdevenv\.ssh\config`，将 `xxx` 替换为本机用户名。
+   - 如果路径正确但仍提示 `Bad permissions`，请检查日志中所列文件的访问权限。
 
-![设置路径](./images/19_vscode_settings.png)
-
+![设置路径](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/19_vscode_settings.png)
 
 ### 5.4 其它问题
 
 #### Q1：编译算子时提示找不到头文件
 
-**【解决思路】** 加载 CANN 环境变量
+**【解决思路】** 根据编译时要使用的 CANN 版本，在当前终端中选择以下一种方式加载环境变量，然后在同一终端中重新编译。
+
+**使用 CANNLab 预装的 CANN**
 
 ```bash
 source /home/developer/Ascend/ascend-toolkit/set_env.sh
 ```
 
+**使用手动安装的 CANN**
+
+请按实际安装路径加载对应版本的 `set_env.sh`。以下命令适用于非 root 用户将 CANN 9.0.0 安装到默认目录的情况。
+
+```bash
+source "${HOME}/Ascend/cann/set_env.sh"
+```
+
 #### Q2：找不到代码工程目录
 
-**排查**：执行 `ls /mnt/workspace` 查看代码目录是否存在。如果代码未自动拉取，请通过[问题反馈](#61-问题反馈)提交 Issue。
+**【排查步骤】**
+
+1. 在环境终端中执行 `ls /mnt/workspace`，查看是否存在目标仓库的目录。
+2. 如果目录不存在，请确认创建环境时是否将目标仓库添加为预加载代码仓（见 3.4.1 节）。
+   - **未添加**：环境不会自动拉取该仓库。执行 `cd /mnt/workspace`，然后使用 `git clone` 和仓库的 SSH 地址手动克隆代码（见 3.4.2 节）。
+   - **已添加**：请检查仓库地址是否正确，并确认当前账号有该仓库的读取权限。如果地址和权限均无误，但代码仍未自动拉取，请通过[问题反馈](https://gitcode.com/org/cann/cannlab/docs/issue-feedback)提交 Issue。
 
 ## 6. 问题反馈
 
 ### 6.1 问题反馈
+
+> **提交前请先脱敏。** 请检查问题描述、页面 URL（包括查询参数）、截图和日志，删除或遮盖访问令牌、密码、私钥、会话 Cookie 和个人信息。仅提交排查问题所需的内容。
 
 | 用户类型 | 反馈方式 |
 |:---|:---|
@@ -1055,7 +1097,7 @@ source /home/developer/Ascend/ascend-toolkit/set_env.sh
 | **用户权限** | 操作用户为 `developer`，不支持直接使用 `root` 登录。可通过 `sudo` 命令切换到 `root` 权限 |
 | **容器使用** | 不支持在 CANNLab 环境内启动 Docker 服务并运行其他容器（Docker in Docker，简称 DinD） |
 | **NPU 资源** | NPU 和 CPU 资源可各申请一个，不支持直接切换资源类型 |
-| **镜像升级** | 暂不支持直接升级镜像，需关机、删除环境后重新创建 |
+| **镜像升级** | 暂不支持直接升级镜像。请先备份重要数据，再关机并删除当前环境，然后使用目标镜像创建新环境。 |
 | **驱动升级** | 暂不支持个人环境的驱动版本升级，由平台统一规划 |
 
 > **说明：** 以上约束可能随平台版本更新而调整，请关注 CANN 社区动态获取最新信息。
@@ -1078,7 +1120,7 @@ source /home/developer/Ascend/ascend-toolkit/set_env.sh
 - **[2026/11/09]** 1107版本发布，主要特性有：
   - 环境管理支持“重启”功能：重启期间资源不释放，环境状态"异常"后秒级自助恢复
   - 环境管理提供环境“协同”功能：支持通过WebIDE接入进行环境分享、协同使用，最多可支持5人
-  - 镜像内新增闲时检测功能：CPU 3天无使用自动关机，NPU 30分钟无使用自动关机
+  - 镜像内新增闲时检测功能：CPU 环境持续空闲超过 3 天、单卡 NPU 环境持续空闲超过 30 分钟时，自动关机。
   - 镜像内新增“CANN Resource Monitor”插件：针对环境容器CPU、内存、磁盘进行监控，超过阈值时弹窗提醒，防止资源过载导致环境异常
   - 镜像内优化WebIDE环境中CANNWork、Ascend C Toolkits等插件下载慢的问题，实现分钟级更新
   - 镜像内限制WebIDE环境单文件上传与下载的大小（下载最大支持80M、上传最大支持50M）
@@ -1107,7 +1149,7 @@ source /home/developer/Ascend/ascend-toolkit/set_env.sh
 
 #### 2026年7月
 
-- **[2026/07/22]** NPU单卡和CPU镜像能力增强：①新增内置Jupyter功能，支持notebook运行
+- **[2026/07/22]** NPU单卡和CPU镜像能力增强：新增内置Jupyter功能，支持notebook运行
 - **[2026/07/04]** A3 NPU 环境驱动 HDK25.5.5 升级，主要修复A3图模式掉卡问题，修复dvpp文件访问导致的容器重启问题
 
 #### 2026年6月

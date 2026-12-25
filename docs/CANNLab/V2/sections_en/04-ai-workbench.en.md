@@ -21,9 +21,9 @@ You can also choose different Agents and use skills and workflows to complete sp
 
 **Interface**
 
-After you enter a session, the interface is divided into four areas: left, center, right, and bottom.
+The session view has three columns. The task input box is at the bottom of the center column.
 
-![AI Workbench session interface: projects and sessions on the left, conversation in the center, files on the right, and the input box at the bottom](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/47_ai_workbench_interface.png)
+![AI Workbench session view with projects and sessions on the left, the conversation and task input box in the center, and files on the right](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/47_ai_workbench_interface.png)
 
 | Area | Content |
 |:---|:---|
@@ -50,19 +50,19 @@ AI Workbench is currently available on a whitelist basis, and there is no extern
 
 | Condition | Description |
 |:---|:---|
-| GitCode account | Signed in |
-| Whitelist | Your GitCode username is on the whitelist |
+| AtomGit account | Signed in |
+| Whitelist | Your AtomGit username is on the whitelist |
 | CANNLab environment | Created and **Running** |
 | Workbench service | Installed and started in the environment terminal |
 
 **Steps**
 
-1. Sign in to your GitCode account and confirm that your GitCode username is on the whitelist.
-2. Go to **My Environments** in CANNLab, create an environment, and wait for its status to become **Running**.
+1. Sign in to your AtomGit account and confirm that your username is on the whitelist.
+2. Go to **Your Environments** in CANNLab, create an environment, and wait for its status to become **Running**.
 
-   When it is ready, the environment is shown as **Running** in the **My Environments** list.
+   When it is ready, the environment is shown as **Running** in the **Your Environments** list.
 
-   ![My Environments in CANNLab and the AI Workbench entry in the left navigation](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/41_ai_workbench_env_running.png)
+   ![Your Environments in CANNLab and the AI Workbench entry in the left navigation](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/41_ai_workbench_env_running.png)
 
 3. Connect to the environment and open a terminal, then run the following command to install and start the AI Workbench service:
 
@@ -73,8 +73,6 @@ AI Workbench is currently available on a whitelist basis, and there is no extern
 4. When the command finishes, the terminal indicates that the service has started in the background.
 
    ![Starting the AI Workbench service in the terminal](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/42_ai_workbench_start_service.png)
-
-5. In the CANNLab left navigation, click **AI Workbench**.
 
 ## 4.3 Quick Start
 
@@ -98,13 +96,15 @@ This section walks you through a real task, from entering AI Workbench to seeing
 
 4. Select an Agent above the input box. This section uses **Claude Code** as an example.
 
-5. Describe your task in natural language, then click the send button at the lower-right corner of the input box.
+5. Describe your task in the input box. You can copy the following example prompt.
 
-   The page switches to the session view and the Agent starts working.
+   > Briefly introduce this project and generate a summary.
+
+   Click the send button in the lower-right corner of the input box. The session opens and the Agent starts working.
 
    ![Enter a task and send it](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/45_ai_workbench_first_task.png)
 
-6. View the execution process and result in the conversation. Switch to **Changes** on the right to view file changes.
+6. Review the progress and results in the conversation. In this example, the Agent described the project’s purpose and directory structure and created a summary file named `PROJECT_SUMMARY.md`. Click **Changes** on the right and select the file to review the added content.
 
    ![View the task result and file changes](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/46_ai_workbench_task_result.png)
 
@@ -160,11 +160,11 @@ The main Agent can create subagents to handle subtasks. When it does, the interf
 1. At the upper-right corner of the **Skills** page, click **Add Skill**.
 2. In the **Upload Skill** window, choose an upload method:
    - **Local Upload**: Drag in or select a skill package, click **Next**, and follow the prompts to complete file preview and basic information.
-   - **Import from Repository**: Enter the GitCode repository URL, click **Read Repository**, and follow the prompts to complete file preview and basic information.
+   - **Import from Repository**: Enter the URL of a public AtomGit repository. The import dialog refers to AtomGit as GitCode. Click **Read Repository**, then follow the prompts to preview the files and enter the basic information.
 
    ![Upload a skill package locally](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/55_ai_workbench_skill_upload_local.png)
 
-   ![Import a skill from a GitCode repository](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/56_ai_workbench_skill_upload_repo.png)
+   ![Import a skill from a public AtomGit repository](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/56_ai_workbench_skill_upload_repo.png)
 
 3. After upload, the skill appears in **My Skills** and can be used immediately. After it is submitted for review and approved, other users can also use it.
 
@@ -206,17 +206,17 @@ On the right side of a session, use the **Files**, **Changes**, and **Preview** 
 
 1. Click the **Files** tab on the right.
 2. Expand directories in the file tree and click a file.
-3. The file content is shown on the right. Click the zoom icon at the upper-right corner to enlarge the view, or click **File List** to return to the file tree.
+3. View the file contents directly in the **Files** tab. Click the zoom icon in the upper-right corner to enlarge the view, or click **File List** to return to the file tree.
 
 Type a file name in **Search by File Name** to locate a file quickly. If the file list is not up to date, click **Refresh** at the upper-right corner.
 
 ![File tree on the right](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/58_ai_workbench_file_tree.png)
 
-![File content preview](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/59_ai_workbench_file_preview.png)
+![Contents of CHANGELOG.md in the Files tab](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/59_ai_workbench_file_preview.png)
 
 **Preview HTML and Images**
 
-The **Preview** tab is available only for HTML and image files. When you view these file types in the **Files** tab, a preview button is shown; click it to go to the **Preview** tab.
+The **Preview** tab supports only HTML files and images. Open one of these files in the **Files** tab and click the preview button to switch to **Preview**. You can read plain text and code directly in **Files**. See Section 4.8 for file size limits.
 
 **View Changes**
 
@@ -298,10 +298,11 @@ Concurrent live sessions include idle sessions and subagents. When the number of
 |:---|:---|:---|
 | Data directory quota | 30 GB per environment | Includes 10 GB for uploads, 10 GB for skills, and 500 MB for logs |
 | Single file upload | 8 MB | |
-| Browser preview | Text/code 2 MB; images 8 MB; other binary files 4 MB | Not previewed when exceeded |
+| Viewing file contents | Text and code 2 MB, images 8 MB, other binary files 4 MB | The browser does not display the contents of a file that exceeds the limit for its type. |
+| **Preview** tab | HTML files and images only | Click the preview button in the **Files** tab. See Section 4.6 for details. |
 | Free disk space | Below 10 GB | New uploads, skill installations, and large file writes are rejected |
 | Idle session reclamation | 5 minutes | Subagents are reclaimed immediately after completion |
-| Whitelist | Granted by GitCode username | No external self-service application channel yet |
+| Whitelist | Granted by AtomGit username | No external self-service application channel yet |
 
 Multiple tabs in the same environment share the concurrency quotas above.
 

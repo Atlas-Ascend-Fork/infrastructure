@@ -2,12 +2,12 @@
 
 ### 3.1.1 Resource Specifications
 
-| Resource Type | Chip Model | Specification Options | Duration | Description |
+| Resource Type | Chip Model | Specification Options | Initial Compute Quota | Description |
 |:---|:---|:---|:---|:---|
-| **NPU (A2)** | Ascend A2 | 1-card: 16vCPUs/32GiB | 100 card-hours | General NPU computing |
+| **NPU (A2)** | Ascend A2 | 1-card: 16vCPUs/32GiB | 100 card-hours (shared with A3) | General NPU computing |
 | | | 1-card: 32vCPUs/32GiB | | |
 | | | 8-card: 192vCPUs/1536GiB | | |
-| **NPU (A3)** | Ascend A3 | 1-card: 40vCPUs/240GiB | 100 card-hours | High-end NPU computing |
+| **NPU (A3)** | Ascend A3 | 1-card: 40vCPUs/240GiB | 100 card-hours (shared with A2) | High-end NPU computing |
 | | | 8-card: 320vCPUs/1920GiB | | |
 | **CPU (ARM)** | Kunpeng | 16vCPUs/32GiB | 720 core-hours | ARM only, x86 not supported |
 | | | 32vCPUs/64GiB | | |
@@ -16,17 +16,17 @@
 
 **NPU environments:**
 
-- You have a total of 100 card-hours. When you run out of card-hours, the environment **shuts down automatically** and releases its compute resources.
+- A2 and A3 environments share an initial quota of 100 card-hours. When you run out of card-hours, the environment **shuts down automatically** and releases its compute resources.
 - NPU usage is measured in card-hours. For example, a quota of 100 card-hours allows an 8-card environment to run for up to 12.5 hours.
 - If you run low on card-hours, you can earn points by completing CANN community tasks and redeem 100 points for 1 card-hour.
-- **Running environments consume compute quota. We recommend stopping or deleting environments when you are not using them.**
 
 **CPU environments:**
 
 - You have a total of 720 core-hours. When you run out of core-hours, the environment **shuts down automatically** and releases its compute resources.
 - CPU usage is measured in core-hours. For example, an environment with 16 vCPUs can run for up to 45 hours on a quota of 720 core-hours.
-- **Running environments consume compute quota. We recommend stopping or deleting environments when you are not using them.**
 
+> **Stopping and deleting environments:** Running NPU environments consume card-hours, and running CPU environments consume core-hours. When you take a break, save your work and stop the environment. Deleting an environment permanently removes all its data. Delete it only after you have confirmed that you no longer need it and backed up important data.
+>
 > **Data retention after quota exhaustion:** When an environment shuts down automatically because it runs out of card-hours or core-hours, data in `/mnt/workspace` and `/home` is retained. Data in non-persistent directories is deleted.
 >
 > **Note:** Neither CPU nor NPU environments in CANNLab support Docker in Docker (DinD). You cannot start a Docker daemon inside the environment to run other containers. Write, compile, and debug your code directly in CANNLab.
@@ -34,7 +34,7 @@
 ### 3.1.3 Resource Application Limits
 
 - You can apply for **one NPU resource and one CPU resource**.
-- To switch between A2 and A3 NPU resource types, stop and delete the current environment, then create a new one.
+- You cannot switch directly between A2 and A3. Back up your data, stop and delete the current environment, then create an environment of the required type.
 - **Note: Deleting an environment also deletes the data in `/mnt/workspace` and `/home`.**
 
 ### 3.1.4 Automatic Shutdown of Idle Environments
@@ -46,6 +46,8 @@ To reduce idle resource usage, the platform automatically shuts down environment
 - **Single-card NPU environments:** More than **30 minutes** of continuous idle time.
 - **CPU environments:** More than **3 days (72 hours)** of continuous idle time.
 
+> **8-card NPU environments do not shut down automatically when idle.** When you take a break, save your work and stop the environment manually to avoid using more card-hours.
+
 - **Data retention:** After automatic shutdown, saved data under `/mnt/workspace` and `/home` is persisted; data in other directories is lost.
 - **Resume use:** On the **Your Environments** page in CANNLab, find your environment and click **Start**. Reconnect once it starts.
 
@@ -55,18 +57,18 @@ To reduce idle resource usage, the platform automatically shuts down environment
 
 A CANNLab environment can be in any of the following states:
 
-| State | Description | Consumes Card-Hours |
+| State | Description | Consumes Compute Quota (Card-Hours or Core-Hours) |
 |:---|:---|:---|
 | **Running** | The environment is running and ready for development. | Yes |
 | **Stopped** | The environment is stopped. Data in `/mnt/workspace` and `/home` is retained. | No |
-| **Sleeping** | Auto-suspended after prolonged inactivity, data retained | No |
-| **Abnormal** | The environment has a problem or all compute resources are in use. Try stopping the environment and starting it again later. | No |
+| **Abnormal** | If the environment has a problem and **Restart** is available, try restarting it first. If no compute resources are available, try again later. | No |
 | **Deleted** | The environment has been deleted. Its data cannot be recovered. | - |
 
 **Operations:**
 
 - **Stop**: When you stop an environment manually or it shuts down automatically after its quota runs out, the platform releases its compute resources. Data in `/mnt/workspace` and `/home` is retained. Data in non-persistent directories is deleted.
-- **Start**: Start a stopped or sleeping environment.
+- **Start**: Start a stopped environment. When you stop an environment and start it again, the platform must allocate compute resources again.
+- **Restart**: The environment retains its allocated compute resources during the restart. Save your work, then find the environment on the **Your Environments** page and select **Restart**. Reconnect once the status returns to **Running**.
 - **Delete**: Permanently delete the environment. **All data is unrecoverable after deletion.** Back up your data or push your code to a Git repository first.
 
 ## 3.3 Data Management
@@ -108,7 +110,7 @@ When creating an environment, you can **add a preloaded code repository**. Durin
 
 ### 3.4.2 Git Password-Free Operations
 
-The platform automatically configures SSH public/private keys based on AtomGit account binding, making `git clone` / `git push` password-free.
+CANNLab automatically configures SSH keys for your linked AtomGit account. With the repository’s SSH URL, you can run `git clone` without entering a password if you have read access to the repository. If you have write access to the target branch, you can also run `git push` without entering a password.
 
 ### 3.4.3 Switch Project Directory
 
@@ -121,7 +123,7 @@ When creating an environment, you can select one branch to clone automatically. 
 
 ## 3.5 Image Management
 
-The image includes the CANN package, the Ascend C Toolkit operator development plugin, PyPTO Toolkit, and the CANNBot coding assistant.
+CANNLab creates environments from preconfigured images that include the CANN package, the Ascend C Toolkit operator development plugin, PyPTO Toolkit, and the CANNBot coding assistant. This section explains how to check and update the components in an image.
 
 ### 3.5.1 View Current Image Version
 
@@ -135,9 +137,11 @@ cat /home/developer/image-version.txt
 
 ### 3.5.2 Image Version Update
 
+Choose the update method that suits your needs.
+
 | Scenario | Operation Method |
 |:---|:---|
-| Need a fresh environment | Back up your data, stop and delete the environment, then create a new one. |
+| Need a fresh environment | Back up your data, stop and delete the current environment, then create a new one. |
 | Upgrade CANN package only | Use the "CANN Package Upgrade" button |
 | Upgrade operator plugin only | Search for the plugin name in "Extensions" and update |
 
@@ -145,20 +149,22 @@ cat /home/developer/image-version.txt
 
 ### 3.5.3 Check and Upgrade the Preinstalled CANN Package
 
+The CANN package provides the core software stack for Ascend AI processors and is preinstalled in the environment.
+
 #### 3.5.3.1 Check CANN Version
 
-The CANN package is pre-installed at `/home/developer/Ascend` (note: this differs from the default path for a manual installation `/usr/local/Ascend`).
+CANNLab preinstalls CANN in `/home/developer/Ascend`. For manual installations of CANN 9.0.0, the default installation directory is `/usr/local/Ascend` for root and `${HOME}/Ascend` for non-root users. The following examples use the preinstalled version of CANN.
 
-**Method 1: Check environment variables**
-
-```bash
-env | grep ASCEND
-```
-
-**Method 2: View version file**
+Read the version information file to confirm the exact CANN version.
 
 ```bash
 cat /home/developer/Ascend/ascend-toolkit/latest/opp/version.info
+```
+
+To check the CANN environment variables in the current terminal, run the following command. The paths may contain `latest`, so the environment variables alone may not identify the exact version.
+
+```bash
+env | grep ASCEND
 ```
 
 #### 3.5.3.2 Upgrade CANN Version
@@ -178,9 +184,20 @@ A result of `task.status = 1` and `process = 100%` indicates a successful upgrad
 
 **Method 2: Manual installation**
 
-After connecting via WebIDE or VS Code, manually download and install in the terminal.
+1. Connect to your CANNLab environment through WebIDE or VS Code. Run `uname -m` in the remote terminal to identify the CPU architecture.
+2. On the [CANN download page](https://www.hiascend.com/en/cann/download), select the target version and download the Toolkit package for that CPU architecture. If you need an ops package, choose one that matches both the target chip and the Toolkit version.
+3. Upload the packages to your CANNLab environment. Follow the installation guide for your target version to install the packages and configure the environment variables. For example, see the [CANN 9.0.0 installation guide](https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/900/softwareinst/instg/instg_0054.html).
+4. Check that the `version` field in the installation information file matches your target version. The following command assumes that you installed CANN 9.0.0 as a non-root user in the default directory. If you used a custom directory, replace `${HOME}/Ascend` with the actual installation directory.
+
+   ```bash
+   cat "${HOME}/Ascend/cann/$(uname -m)-linux/ascend_toolkit_install.info"
+   ```
+
+In addition to the CANN package, the image includes tools that streamline tasks such as operator development and performance tuning.
 
 ### 3.5.4 Built-in Development Tools
+
+The environment comes with several tools to help you develop more efficiently.
 
 #### 3.5.4.1 Ascend C Toolkit (Operator Development Plugin)
 
@@ -247,7 +264,7 @@ Users cannot currently upgrade their environment drivers themselves. The platfor
 
 ## 3.7 Using VS Code to Connect
 
-You can connect to a CANNLab cloud development environment from your local VS Code installation. Install the **CANNLab Dev Space** and **Remote-SSH** extensions first.
+You can connect to a CANNLab environment from your local installation of VS Code. The first time you open VS Code from the CANNLab web page, VS Code prompts you to install **CANNLab Dev Space** or **Remote - SSH** if either extension is missing. Accept the prompts, and VS Code automatically installs the missing extensions.
 
 ### 3.7.1 Sign In to AtomGit
 
@@ -269,11 +286,13 @@ In VS Code, click the remote connection indicator in the lower-left corner and s
 
 ### 3.7.4 Sign Out of AtomGit
 
-In the CANNLab Dev Space extension, select **Sign Out**.
+1. In the status bar at the bottom of VS Code, click the **CANNLab Dev Space** account entry that shows your username.
 
-![CANNLab Dev Space account entry in the VS Code status bar](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/37_vscode_logout1.png)
+   ![CANNLab Dev Space account entry in the VS Code status bar](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/37_vscode_logout1.png)
 
-![Sign Out button on the AtomGit Sign In tab](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/38_vscode_logout2_en.png)
+2. On the **AtomGit Sign In** tab that opens, click **Sign Out**.
+
+   ![Sign Out button on the AtomGit Sign In tab](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/38_vscode_logout2_en.png)
 
 ### 3.7.5 Reset the Cloud Environment's SSH Credentials
 
