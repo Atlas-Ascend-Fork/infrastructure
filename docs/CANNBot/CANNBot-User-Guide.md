@@ -551,7 +551,7 @@ CANNBot支持多会话并行工作：每个会话拥有独立的对话上下文�
 
 ##### DomainCheck_AscendC_API
 
-  检查CANN Ascend C API文档的规范性、正确性、完备性、可读性，写作规范请参见[Tanh样例](https://gitcode.com/cann/asc-devkit/blob/master/docs/api/context/Tanh.md)。
+  检查CANN Ascend C API文档的规范性、正确性、完备性、可读性，写作规范请参见[Tanh样例](https://gitcode.com/cann/asc-devkit/blob/master/docs/zh/api/SIMD-API/adv_api/math_compute/Tanh_interface/Tanh.md)。
 
 #### 4.1.4 功能使用
 
