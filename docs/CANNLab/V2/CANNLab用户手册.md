@@ -70,10 +70,7 @@
     - [4.4 与 Agent 对话](#44-与-agent-对话)
     - [4.5 使用技能与工作流](#45-使用技能与工作流)
     - [4.6 查看文件与变更](#46-查看文件与变更)
-    - [4.7 会话与项目管理](#47-会话与项目管理)
-    - [4.8 约束与限制](#48-约束与限制)
-    - [4.9 常见问题](#49-常见问题)
-      - [Q1：提示“环境连接失败”，工作台服务无响应](#q1提示环境连接失败工作台服务无响应)
+    - [4.7 约束与限制](#47-约束与限制)
   - [5. 常见问题](#5-常见问题)
     - [5.1 创建环境类问题](#51-创建环境类问题)
       - [Q1：创建环境时提示资源不足](#q1创建环境时提示资源不足)
@@ -695,8 +692,6 @@ AI 工作台当前为白名单开放，暂未提供外部自助申请通道。�
 
 完成后，页面进入会话，Agent 开始执行任务。
 
-![选择 Claude Code 并输入任务](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/45_ai_workbench_first_task.png)
-
 **查看执行过程**
 
 Agent 执行时，会在对话中列出思考过程和执行步骤，例如执行命令、读取文件。
@@ -734,8 +729,6 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
    - **代码仓导入**：在“从 GitCode 导入”区域填写 AtomGit 公开仓库的地址，点击 **读取仓库**，按提示预览文件并填写基本信息。
 
    ![本地上传技能包](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/55_ai_workbench_skill_upload_local.png)
-
-   ![从 AtomGit 公开仓库导入技能](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/56_ai_workbench_skill_upload_repo.png)
 
 3. 上传完成后，技能会出现在 **我的** 中，可以直接使用；提交审核并批准后，其他用户也能使用。
 
@@ -783,11 +776,9 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 
 ![右侧文件树](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/58_ai_workbench_file_tree.png)
 
-![在文件页签中查看 CHANGELOG.md 的内容](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/59_ai_workbench_file_preview.png)
-
 **预览 HTML 和图片**
 
-**预览** 页签仅支持 HTML 文件和图片。在 **文件** 页签中打开这类文件后，点击预览按钮即可切换到 **预览** 页签。查看普通文本或代码时，直接在 **文件** 页签中阅读即可。各类文件的大小限制见 4.8 节。
+**预览** 页签仅支持 HTML 文件和图片。在 **文件** 页签中打开这类文件后，点击预览按钮即可切换到 **预览** 页签。查看普通文本或代码时，直接在 **文件** 页签中阅读即可。各类文件的大小限制见 4.7 节。
 
 **查看变更**
 
@@ -797,45 +788,7 @@ Agent 执行时，会在对话中列出思考过程和执行步骤，例如执�
 
 点击顶部的 **变更列表**，可以返回变更文件列表。
 
-![变更对比](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/60_ai_workbench_file_diff.png)
-
-### 4.7 会话与项目管理
-
-**管理会话**
-
-在左侧会话列表中，点击会话右侧的 **...**，打开操作菜单。
-
-| 操作 | 说明 |
-|:---|:---|
-| **置顶** | 将会话移到左侧 **置顶** 分组；置顶后，菜单中的 **置顶** 会变为 **取消置顶** |
-| **重命名** | 修改会话名称 |
-| **标记为未读** | 将会话标记为未读 |
-| **归档** | 归档会话；归档后不在当前会话列表中显示 |
-| **删除** | 删除会话 |
-
-![会话操作菜单](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/61_ai_workbench_session_menu.png)
-
-置顶后，会话会显示在左侧的 **置顶** 分组中。
-
-![置顶后的会话和取消置顶菜单](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/63_ai_workbench_session_state.png)
-
-**查看已归档对话**
-
-归档后的会话不会显示在当前会话列表中。在左侧导航底部点击 **设置**，进入 **已归档对话**，可以查看归档的会话。
-
-![已归档对话列表](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/64_ai_workbench_archived_sessions.png)
-
-在已归档对话列表中，可以把会话 **恢复** 或 **删除**。
-
-**项目信息**
-
-在左侧项目列表中，点击项目名称右侧的 **...**，可以查看项目名称、会话数量和目录路径。
-
-点击项目右侧的箭头，可以展开或收起该项目下的会话。
-
-![项目信息](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/62_ai_workbench_project_menu.png)
-
-### 4.8 约束与限制
+### 4.7 约束与限制
 
 AI 工作台会根据所选 CANNLab 环境的规格自动选择资源限制档位，无需手动设置。
 
@@ -879,29 +832,6 @@ AI 工作台会根据所选 CANNLab 环境的规格自动选择资源限制档�
 
 > **说明**
 > 上传、技能和日志的配额包含在数据目录总配额内，不是额外叠加；以上为当前版本的默认限制，后续可能调整。
-
-### 4.9 常见问题
-
-#### Q1：提示“环境连接失败”，工作台服务无响应
-
-**【问题现象】**
-打开 AI 工作台或提交任务时，页面提示 **环境连接失败**，并显示“cannbot-core无响应，请在环境终端运行：”。
-
-![环境连接失败提示](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/65_ai_workbench_connection_failed.png)
-
-**【问题原因】**
-CANNLab 环境中没有安装或启动 AI 工作台服务。
-
-**【解决思路】**
-
-1. 进入该环境的终端。
-2. 执行以下命令，安装并启动 AI 工作台服务：
-
-   ```bash
-   npm install -g cannbot-core && cannbot-core serve
-   ```
-
-3. 回到 AI 工作台，重新选择该环境。
 
 ## 5. 常见问题
 

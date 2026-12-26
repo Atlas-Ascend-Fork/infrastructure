@@ -124,8 +124,6 @@ Select an Agent above the input box. The selected Agent is highlighted. This sec
 
 The page switches to the session view and the Agent starts working.
 
-![Select Claude Code and enter a task](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/45_ai_workbench_first_task.png)
-
 **View the Execution Process**
 
 While the Agent works, it lists its thinking process and execution steps in the conversation, such as running commands and reading files.
@@ -163,8 +161,6 @@ The main Agent can create subagents to handle subtasks. When it does, the interf
    - **Import from Repository**: Enter the URL of a public AtomGit repository. The import dialog refers to AtomGit as GitCode. Click **Read Repository**, then follow the prompts to preview the files and enter the basic information.
 
    ![Upload a skill package locally](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/55_ai_workbench_skill_upload_local.png)
-
-   ![Import a skill from a public AtomGit repository](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/56_ai_workbench_skill_upload_repo.png)
 
 3. After upload, the skill appears in **My Skills** and can be used immediately. After it is submitted for review and approved, other users can also use it.
 
@@ -212,11 +208,9 @@ Type a file name in **Search by File Name** to locate a file quickly. If the fil
 
 ![File tree on the right](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/58_ai_workbench_file_tree.png)
 
-![Contents of CHANGELOG.md in the Files tab](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/59_ai_workbench_file_preview.png)
-
 **Preview HTML and Images**
 
-The **Preview** tab supports only HTML files and images. Open one of these files in the **Files** tab and click the preview button to switch to **Preview**. You can read plain text and code directly in **Files**. See Section 4.8 for file size limits.
+The **Preview** tab supports only HTML files and images. Open one of these files in the **Files** tab and click the preview button to switch to **Preview**. You can read plain text and code directly in **Files**. See Section 4.7 for file size limits.
 
 **View Changes**
 
@@ -226,45 +220,7 @@ The **Preview** tab supports only HTML files and images. Open one of these files
 
 Click **Change List** at the top to return to the list of changed files.
 
-![Change comparison](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/60_ai_workbench_file_diff.png)
-
-## 4.7 Session and Project Management
-
-**Manage Sessions**
-
-In the session list on the left, click **...** to the right of a session to open the actions menu.
-
-| Action | Description |
-|:---|:---|
-| **Pin** | Move the session to the **Pinned** group on the left; after pinning, **Pin** changes to **Unpin** |
-| **Rename** | Change the session name |
-| **Mark as Unread** | Mark the session as unread |
-| **Archive** | Archive the session; archived sessions are no longer shown in the current session list |
-| **Delete** | Delete the session |
-
-![Session actions menu](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/61_ai_workbench_session_menu.png)
-
-After you pin a session, it appears in the **Pinned** group on the left.
-
-![Pinned session and Unpin menu](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/63_ai_workbench_session_state.png)
-
-**View Archived Conversations**
-
-Archived sessions are not shown in the current session list. At the bottom of the left navigation, click **Settings**, then open **Archived Conversations** to view archived sessions.
-
-![Archived conversations list](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/64_ai_workbench_archived_sessions.png)
-
-In the archived conversations list, you can **Restore** or **Delete** a session.
-
-**Project Information**
-
-In the project list on the left, click **...** to the right of a project name to view the project name, number of sessions, and directory path.
-
-Click the arrow to the right of a project to expand or collapse its sessions.
-
-![Project information](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/62_ai_workbench_project_menu.png)
-
-## 4.8 Constraints and Limitations
+## 4.7 Constraints and Limitations
 
 AI Workbench automatically selects a resource limit tier based on the specifications of the selected CANNLab environment. No manual configuration is required.
 
@@ -308,26 +264,3 @@ Multiple tabs in the same environment share the concurrency quotas above.
 
 > **Note**
 > Upload, skill, and log quotas are included in the data directory quota, not additional allocations. The limits above are defaults for the current version and may change.
-
-## 4.9 FAQ
-
-### Q1: "Environment connection failed" and the Workbench service is not responding
-
-**【Symptom】**
-When you open AI Workbench or submit a task, the page shows **Environment Connection Failed** and the message "cannbot-core is not responding. Please run the following in the environment terminal:".
-
-![Environment connection failure prompt](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/65_ai_workbench_connection_failed.png)
-
-**【Root Cause】**
-The AI Workbench service is not installed or started in the CANNLab environment.
-
-**【Troubleshooting】**
-
-1. Open a terminal in that environment.
-2. Run the following command to install and start the AI Workbench service:
-
-   ```bash
-   npm install -g cannbot-core && cannbot-core serve
-   ```
-
-3. Return to AI Workbench and select the environment again.
