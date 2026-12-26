@@ -366,6 +366,7 @@ OSSinfo_extraction/
 │   ├── scancode.py          # 扫描模块
 │   ├── parse_and_duplication.py  # Copyright处理模块
 │   ├── license_extraction.py     # License处理模块
+│   ├── license_rescan.py         # License名称重扫模块
 │   ├── readme_opensource.py      # 输出生成模块
 │   ├── cleanup.py           # 清理模块
 │   └── logger.py            # 日志模块
