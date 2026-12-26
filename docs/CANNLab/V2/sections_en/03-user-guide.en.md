@@ -127,7 +127,7 @@ When creating an environment, you can select one branch to clone automatically. 
 
 ## 3.5 Image Management
 
-CANNLab creates environments from preconfigured images that include the CANN package, the Ascend C Toolkit operator development plugin, PyPTO Toolkit, and the CANNBot coding assistant. This section explains how to check and update the components in an image.
+CANNLab creates environments from preconfigured images that include the CANN package, the Ascend C Toolkit operator development plugin, PyPTO Toolkit, and the CANNBot AI coding assistant. This section explains how to check and update the components in an image.
 
 ### 3.5.1 View Current Image Version
 
@@ -244,13 +244,21 @@ Pre-installed in the cloud development environment, a high-performance programmi
 
 After connecting to the environment, search for "PyPTO Toolkit" in the left sidebar "Extensions". If an "Update" icon appears on the "PyPTO Toolkit" plugin, a new version has been released. Update the version on the plugin details page. To simplify future operations, it is recommended to enable "Auto Update" on the plugin details page so later plugin versions are upgraded silently.
 
-#### 3.5.4.3 CANNBot Plugin
+#### 3.5.4.3 CANNBot AI Coding Assistant
 
-The CANNBot tool is built into the terminal, supporting natural language interactive coding assistance and providing free token usage. For details, see the [CANNBot User Guide](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNBot/CANNBot-User-Guide.md).
+In CANNLab, you can describe coding tasks to CANNBot in natural language using either the terminal or the VS Code extension.
 
-**Upgrade Method**
+**Using the terminal**
 
-After connecting to the environment, search for "CANNBot Toolkit" in the left sidebar "Extensions". If an "Update" icon appears on the "CANNBot Toolkit" plugin, a new version has been released. Update the version on the plugin details page. To simplify future operations, it is recommended to enable "Auto Update" on the plugin details page so later plugin versions are upgraded silently.
+Use the CANNBot CLI in your CANNLab environment's terminal. For instructions on signing in, starting a session, and switching models, see the [CANNBot terminal user guide (Chinese)](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNBot/user-guide/README.md).
+
+**Using the VS Code extension**
+
+Use the CANNBot Toolkit extension to interact with the coding assistant through a graphical interface in VS Code. For installation and usage instructions, see the [CANNBot Toolkit extension user guide (Chinese)](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNBot/CANNBot-User-Guide.md).
+
+**Updating the extension**
+
+After connecting to your environment, open the **Extensions** view in VS Code and search for `CANNBot Toolkit`. If an update is available, click **Update**. To install future updates automatically, enable **Auto Update** on the extension's details page.
 
 ## 3.6 Check and Upgrade Environment Drivers
 

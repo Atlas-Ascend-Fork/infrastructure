@@ -13,7 +13,7 @@ Developers do not need to install the CANN toolchain locally. They can access th
 | **Dual connection methods** | Supports WebIDE (used directly in the browser) and local VS Code Remote-SSH remote connection |
 | **Data persistence** | Persistent directories `/mnt/workspace` and `/home` retain data after the environment shuts down, protecting code and data |
 | **Free compute quota** | Developers receive an initial quota of 100 free card-hours and can redeem points for additional card-hours. |
-| **Toolchain integration** | Built-in Ascend C Toolkit operator development plugin, PyPTO Toolkit, CANNBot Toolkit, and other auxiliary tools |
+| **Toolchain integration** | Built-in tools include the Ascend C Toolkit plugin for operator development, PyPTO Toolkit, and the CANNBot AI coding assistant. |
 
 ## 1.3 Application Scenarios
 

@@ -53,7 +53,7 @@
       - [3.5.4 内置开发工具](#354-内置开发工具)
         - [3.5.4.1 Ascend C Toolkit（算子开发插件）](#3541-ascend-c-toolkit算子开发插件)
         - [3.5.4.2 PyPTO Toolkit](#3542-pypto-toolkit)
-        - [3.5.4.3 CANNBot 插件](#3543-cannbot-插件)
+        - [3.5.4.3 CANNBot 智能编程助手](#3543-cannbot-智能编程助手)
     - [3.6 环境驱动版本查看与升级](#36-环境驱动版本查看与升级)
       - [3.6.1 查询驱动版本](#361-查询驱动版本)
       - [3.6.2 驱动版本升级](#362-驱动版本升级)
@@ -126,7 +126,7 @@ CANNLab 是 CANN 社区推出的提供 NPU 算力资源的一站式云开发平�
 | **双端连接** | 支持 WebIDE（浏览器直接使用）与本地 VS Code Remote-SSH 远程连接 |
 | **数据持久化** | 持久化目录 `/mnt/workspace` 和 `/home` 在环境关机后数据保留，保障代码安全 |
 | **免费算力** | 开发者可获得 100 卡时的初始免费额度，之后可用积分兑换更多卡时。 |
-| **工具链集成** | 内置 Ascend C Toolkit 算子开发插件，PyPTO Toolkit、CANNBot Toolkit 等辅助工具 |
+| **工具链集成** | 内置 Ascend C Toolkit 算子开发插件、PyPTO Toolkit、CANNBot 智能编程助手等开发工具 |
 
 ### 1.3 应用场景
 
@@ -392,7 +392,7 @@ CANNLab 根据绑定的 AtomGit 账号自动配置 SSH 密钥。使用仓库的 
 
 ### 3.5 镜像管理
 
-CANNLab 环境基于预配置的镜像创建，镜像中内置了 CANN 软件包、Ascend C Toolkit 算子开发插件、PyPTO Toolkit、CANNBot 编码辅助等开发工具。本节介绍如何查看和更新镜像中的组件。
+CANNLab 环境基于预配置的镜像创建，镜像中内置了 CANN 软件包、Ascend C Toolkit 算子开发插件、PyPTO Toolkit、CANNBot 智能编程助手等开发工具。本节介绍如何查看和更新镜像中的组件。
 
 #### 3.5.1 查看当前镜像版本
 
@@ -509,13 +509,21 @@ cd /home/developer/.cann
 
 连接到环境后，左侧栏"扩展"中搜索 "PyPTO Toolkit"，在搜索到的 "PyPTO Toolkit" 插件上如果有"更新"图标，说明发布了新版本，在插件详情页面更新版本。为了简化操作，建议在插件详情页面勾选"自动更新"选项，后续插件将静默升级。
 
-##### 3.5.4.3 CANNBot 插件
+##### 3.5.4.3 CANNBot 智能编程助手
 
-终端内置 CANNBot 工具，支持自然语言交互式编码辅助，提供免费token使用，具体可参考 [CANNBot用户手册](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNBot/CANNBot-User-Guide.md) 。
+在 CANNLab 中，您可以通过终端或 VS Code 插件使用 CANNBot，用自然语言描述编程需求。
 
-**升级方式**
+**终端使用方式**
 
-连接到环境后，左侧栏"扩展"中搜索 "CANNBot Toolkit"，在搜索到的 "CANNBot Toolkit" 插件上如果有"更新"图标，说明发布了新版本，在插件详情页面更新版本。为了简化操作，建议在插件详情页面勾选"自动更新"选项，后续插件将静默升级。
+在 CANNLab 环境的终端中使用 CANNBot CLI。登录、新建会话和切换模型等操作请参见 [CANNBot 终端用户指南](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNBot/user-guide/README.md)。
+
+**插件使用方式**
+
+在 VS Code 中，通过 CANNBot Toolkit 插件的图形界面与编程助手交互。安装和使用方法请参见 [CANNBot Toolkit 插件用户手册](https://gitcode.com/cann/infrastructure/blob/master/docs/CANNBot/CANNBot-User-Guide.md)。
+
+**插件升级方式**
+
+连接到环境后，在 VS Code 的“扩展”面板中搜索 `CANNBot Toolkit`。如有可用更新，点击“更新”。如需自动升级，可在插件详情页启用“自动更新”。
 
 ### 3.6 环境驱动版本查看与升级
 
