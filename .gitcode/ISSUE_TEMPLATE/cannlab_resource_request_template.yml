@@ -7,8 +7,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! 多卡（如8卡）等高规格资源需单独开白名单试点，
-        **使用场景与负载描述**是审批的核心依据，请如实、具体填写，可显著减少澄清轮次。
+        A2 8 卡无需白名单，可直接选择。A3 8 卡需先加入白名单，兑换卡时不会开通该权限。
+
+        - 申请 A3 8 卡权限请选择「白名单试点申请」。开源任务验收请联系华为方运营接口人登记，赛事用卡请先联系赛事运营团队。
+        - 如未显示 A2 8 卡选项，或已获批但未显示 A3 8 卡选项，请选择「卡数选项缺失（如无8卡选项）」。能看到但无法选择时，请选择「规格/模板不可选」。
   - type: dropdown
     id: issue_type
     attributes:
@@ -63,7 +65,7 @@ body:
     id: workload
     attributes:
       label: 使用场景与负载描述 / Use Case and Workload (Mandatory / 必填)
-      description: 多卡白名单按此评审，请说明：用途（科研/教学/工程）、模型与规模（如 qwen 7B RL 训练）、预计卡时与周期
+      description: 请说明用途、模型及规模、预计卡时和使用周期，供资源评审参考。
       placeholder: 例如：学生科研，qwen3 8B 的 RL 训练与推理，预计每周约 40 卡时，周期一学期
     validations:
       required: true

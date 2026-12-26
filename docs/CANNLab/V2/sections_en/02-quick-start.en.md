@@ -25,7 +25,7 @@
 
    ![New Environment button in the upper-right corner of the Your Environments page](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/02_cannlab_create_en_v2.png)
 
-4. Select **NPU A2** or **NPU A3**, enter an **Instance Name**, then select a template and the NPU specifications.
+4. Select **NPU A2** or **NPU A3**, enter an **Instance Name**, then select a template and the NPU specifications. For 8-card environments, only A3 requires whitelist approval (see Section 3.1.3).
 
    The instance name can contain only letters, digits, and underscores. It cannot start with a digit or exceed 15 characters. For example, you can use `A2_demo`.
 

@@ -72,7 +72,7 @@
 ### February 2026
 
 - **[2026/02/14]** Added support for different image version selection, image package includes built-in opencode
-- **[2026/02/09]** Official version launched, fully open to CANN community, no whitelist required for usage
+- **[2026/02/09]** CANNLab launched for the CANN community. Access to the platform no longer requires joining the beta whitelist. See Section 3.1.3 for the current access requirements for 8-card A2 and A3 environments.
 
 ### January 2026
 

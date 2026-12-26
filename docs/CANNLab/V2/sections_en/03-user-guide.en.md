@@ -6,9 +6,9 @@
 |:---|:---|:---|:---|:---|
 | **NPU (A2)** | Ascend A2 | 1-card: 16vCPUs/32GiB | 100 card-hours (shared with A3) | General NPU computing |
 | | | 1-card: 32vCPUs/32GiB | | |
-| | | 8-card: 192vCPUs/1536GiB | | |
+| | | 8-card: 192vCPUs/1536GiB | | No whitelist approval required |
 | **NPU (A3)** | Ascend A3 | 1-card: 40vCPUs/240GiB | 100 card-hours (shared with A2) | High-end NPU computing |
-| | | 8-card: 320vCPUs/1920GiB | | |
+| | | 8-card: 320vCPUs/1920GiB | | Whitelist required. [Request access](https://gitcode.com/cann/infrastructure/issues) (see Section 3.1.3) |
 | **CPU (ARM)** | Kunpeng | 16vCPUs/32GiB | 720 core-hours | ARM only, x86 not supported |
 | | | 32vCPUs/64GiB | | |
 
@@ -34,6 +34,10 @@
 ### 3.1.3 Resource Application Limits
 
 - You can apply for **one NPU resource and one CPU resource**.
+- **8-card A2**: Select this specification on the **New Environment** page without whitelist approval.
+- **8-card A3**: You must obtain whitelist approval before selecting this specification. Redeeming points for card-hours does not grant access to 8-card A3 environments.
+- **Requests and support**: To request 8-card A3 access or report a missing or unavailable specification, open an issue in [cann/infrastructure](https://gitcode.com/cann/infrastructure/issues) using the **CANNLab资源规格与白名单申请** template. Include the chip model, available specifications, workload, and estimated card-hours.
+- **Tasks and competitions**: For open-source task acceptance testing, register your request with your Huawei operations contact. For competitions, contact the event organizers first.
 - You cannot switch directly between A2 and A3. Back up your data, stop and delete the current environment, then create an environment of the required type.
 - **Note: Deleting an environment also deletes the data in `/mnt/workspace` and `/home`.**
 

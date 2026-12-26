@@ -183,7 +183,7 @@ CANNLab 是 CANN 社区推出的提供 NPU 算力资源的一站式云开发平�
 
    ![“我的环境”页面右上角的“新建环境”按钮](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/02_cannlab_create_v2.png)
 
-4. 选择 **NPU A2** 或 **NPU A3**，填写 **实例名称**，然后选择模板和 NPU 规格。
+4. 选择 **NPU A2** 或 **NPU A3**，填写 **实例名称**，然后选择模板和 NPU 规格。A2 8 卡无需白名单，A3 8 卡需先加入白名单（见 3.1.3 节）。
 
    实例名称只能包含字母、数字和下划线，不能以数字开头，长度不超过 15 个字符，例如 `A2_demo`。
 
@@ -271,9 +271,9 @@ cat /home/developer/image-version.txt
 |:---|:---|:---|:---|:---|
 | **NPU (A2)** | 昇腾 A2 | 1卡：16vCPUs/32GiB | 100 卡时（与 A3 共享） | 通用 NPU 算力 |
 | | | 1卡：32vCPUs/32GiB | | |
-| | | 8卡：192vCPUs/1536GiB | | |
+| | | 8卡：192vCPUs/1536GiB | | 无需白名单，可直接选择 |
 | **NPU (A3)** | 昇腾 A3 | 1卡：40vCPUs/240GiB | 100 卡时（与 A2 共享） | 高配 NPU 算力 |
-| | | 8卡：320vCPUs/1920GiB | | |
+| | | 8卡：320vCPUs/1920GiB | | 需加入白名单（[申请入口](https://gitcode.com/cann/infrastructure/issues)，见 3.1.3 节） |
 | **CPU (ARM)** | 鲲鹏 | 16vCPUs/32GiB | 720核时 | 仅支持 ARM，不支持 x86 |
 | | | 32vCPUs/64GiB | | |
 
@@ -298,7 +298,11 @@ cat /home/developer/image-version.txt
 
 #### 3.1.3 环境申请限制
 
-- NPU 和 CPU 资源**可各申请一个**
+- NPU 和 CPU 资源**可各申请一个**。
+- **A2 8 卡**：无需白名单，可在「新建环境」页面直接选择。
+- **A3 8 卡**：需先加入白名单，开通后方可选择。用积分兑换卡时不会开通 A3 8 卡权限。
+- **申请或反馈**：如需申请 A3 8 卡白名单，或遇到规格缺失、无法选择等问题，请在 [cann/infrastructure](https://gitcode.com/cann/infrastructure/issues) 新建 Issue，选择「CANNLab资源规格与白名单申请」模板，填写芯片型号、当前可选规格、使用场景和预计卡时。
+- **任务和赛事用卡**：开源任务验收请联系华为方运营接口人登记，赛事用卡请先联系赛事运营团队。
 - A2 和 A3 之间不支持直接切换。如需切换，请先备份重要数据，再关机并删除当前环境，然后创建所需类型的环境。
 - **注意：环境删除时，`/mnt/workspace` 和 `/home` 数据不会保存**
 
@@ -1117,7 +1121,7 @@ source "${HOME}/Ascend/cann/set_env.sh"
 #### 2026年2月
 
 - **[2026/02/14]** 支持不同镜像版本选择、镜像包内置 opencode
-- **[2026/02/09]** 正式版本上线，面向 CANN 社区全面放开，使用无需再添加白名单
+- **[2026/02/09]** 正式版面向 CANN 社区开放，访问 CANNLab 无需加入内测白名单。A2 和 A3 的 8 卡申请条件不同，当前要求见 3.1.3 节。
 
 #### 2026年1月
 
