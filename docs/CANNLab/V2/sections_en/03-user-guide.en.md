@@ -43,19 +43,27 @@
 
 ### 3.1.4 Automatic Shutdown of Idle Environments
 
-**Idle time:** A period during which the platform determines that an environment is not in active use based on multiple activity and workload indicators. These include, but are not limited to, user operations in VS Code or WebIDE, active CPU workloads, tasks running on the NPU, and activities such as code compilation and file downloads. The platform assesses these indicators together rather than relying on a single metric.
+**How an instance detects inactivity**
 
-To reduce idle resource usage, the platform automatically shuts down environments and releases their computing resources when the following continuous idle-time limits are exceeded:
+When you use a CANNLab image that supports automatic shutdown when idle, each instance runs a dedicated process built into the image to detect inactivity. It considers several factors together, including user activity in VS Code and WebIDE, CPU load, running NPU tasks, code compilation, and file downloads.
 
-- **Single-card NPU environments:** More than **30 minutes** of continuous idle time.
-- **CPU environments:** More than **3 days (72 hours)** of continuous idle time.
+**Automatic shutdown rules**
 
-> **8-card NPU environments do not shut down automatically when idle.** When you take a break, save your work and stop the environment manually to avoid using more card-hours.
+The following rules apply when the image supports automatic shutdown when idle.
 
-- **Data retention:** After automatic shutdown, saved data under `/mnt/workspace` and `/home` is persisted; data in other directories is lost.
-- **Resume use:** On the **Your Environments** page in CANNLab, find your environment and click **Start**. Reconnect once it starts.
+| Environment type | Automatic shutdown rule |
+|:---|:---|
+| Single-card A2 or A3 NPU | Shuts down automatically after more than **30 minutes** of continuous inactivity. |
+| 8-card A2 or A3 NPU | **No automatic shutdown when idle.** Stop the environment manually. |
+| CPU | Shuts down automatically after more than **3 days (72 hours)** of continuous inactivity. |
 
-> **Note:** Automatic shutdown interrupts running processes in the environment. Save your files promptly and store important data in persistent directories.
+> **Note:** Some image templates do not currently support automatic shutdown when idle. To avoid using more of your compute quota, save your work and stop the environment manually when you finish.
+
+**What happens after automatic shutdown**
+
+- **Environment status**: The status changes to **Stopped**. The environment releases its compute resources and stops consuming card-hours or core-hours.
+- **Processes and data**: Shutdown interrupts running processes. Saved data in `/mnt/workspace` and `/home` is retained. Data in other directories is deleted. Save important files to these persistent directories regularly.
+- **Reconnecting**: On the **Your Environments** page, find your environment and click **Start**. Reconnect once it starts.
 
 ## 3.2 Environment Lifecycle Management
 
@@ -70,7 +78,7 @@ A CANNLab environment can be in any of the following states:
 
 **Operations:**
 
-- **Stop**: When you stop an environment manually or it shuts down automatically after its quota runs out, the platform releases its compute resources. Data in `/mnt/workspace` and `/home` is retained. Data in non-persistent directories is deleted.
+- **Stop**: Manual shutdown and automatic shutdown due to inactivity or quota exhaustion both release compute resources and stop card-hour or core-hour consumption. Saved data in `/mnt/workspace` and `/home` is retained. Data in non-persistent directories is deleted. See Section 3.1.4 for the idle shutdown rules.
 - **Start**: Start a stopped environment. When you stop an environment and start it again, the platform must allocate compute resources again.
 - **Restart**: The environment retains its allocated compute resources during the restart. Save your work, then find the environment on the **Your Environments** page and select **Restart**. Reconnect once the status returns to **Running**.
 - **Delete**: Permanently delete the environment. **All data is unrecoverable after deletion.** Back up your data or push your code to a Git repository first.

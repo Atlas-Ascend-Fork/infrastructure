@@ -5,7 +5,7 @@
 - **[2026/11/09]** Version 1107 released with the following features:
   - Environment management supports "restart": resources are not released during restart, enabling self-service recovery within seconds after an "abnormal" environment status
   - Environment management provides environment "collaboration": supports environment sharing and collaborative use via WebIDE access, with up to 5 users
-  - Added idle detection to the image. CPU environments shut down automatically after more than 3 days of inactivity, and single-card NPU environments shut down automatically after more than 30 minutes of inactivity.
+  - Added idle detection to supported images. Each instance using one of these images runs its own process to determine whether it is idle. CPU environments shut down automatically after more than 3 days of continuous inactivity, and single-card NPU environments shut down automatically after more than 30 minutes of continuous inactivity.
   - Added the "CANN Resource Monitor" plugin in the image: monitors CPU, memory, and disk of the environment container, with pop-up alerts when thresholds are exceeded to prevent environment failures caused by resource overload
   - Optimized slow downloads of plugins such as CANNWork and Ascend C Toolkits in the WebIDE environment, enabling minute-level updates
   - Limited single-file upload and download sizes in the WebIDE environment (max 80M for download, max 50M for upload)
@@ -14,7 +14,7 @@
 
 - **[2026/10/20]** Version 1030 released with the following features:
   - Super portal: built-in [cann-judge](https://cannjudge.cn/home) portal, providing competition-training integration and supporting cann-judge operator development exercises on this platform
-  - Single-card NPU environments shut down automatically when they have been idle for more than 30 minutes.
+  - With a supported image, a single-card NPU environment shuts down automatically after more than 30 minutes of continuous inactivity.
 
 ### September 2026
 
