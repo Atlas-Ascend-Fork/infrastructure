@@ -80,7 +80,7 @@ A CANNLab environment can be in any of the following states:
 
 - **Stop**: Manual shutdown and automatic shutdown due to inactivity or quota exhaustion both release compute resources and stop card-hour or core-hour consumption. Saved data in `/mnt/workspace` and `/home` is retained. Data in non-persistent directories is deleted. See Section 3.1.4 for the idle shutdown rules.
 - **Start**: Start a stopped environment. When you stop an environment and start it again, the platform must allocate compute resources again.
-- **Restart**: The environment retains its allocated compute resources during the restart. Save your work, then find the environment on the **Your Environments** page and select **Restart**. Reconnect once the status returns to **Running**.
+- **Restart**: The environment retains its allocated compute resources during the restart, but running processes are interrupted. Saved data in `/mnt/workspace` and `/home` is retained, and data in non-persistent directories is cleared. Save important data to persistent directories first, then find the environment on the **Your Environments** page and select **Restart**. Reconnect once the status returns to **Running**.
 - **Delete**: Permanently delete the environment. **All data is unrecoverable after deletion.** Back up your data or push your code to a Git repository first.
 
 ## 3.3 Data Management

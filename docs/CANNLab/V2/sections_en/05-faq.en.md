@@ -6,9 +6,9 @@
 
 ## 5.2 WebIDE Connection Issues
 
-### Q1: A periodic prompt appears: "Network unstable, webide recovering, please wait (28 seconds)"
+### Q1: WebIDE intermittently prompts "Network unstable, webide recovering, please wait (28 seconds)"
 
-The following error appears every few seconds when entering WebIDE:
+While using WebIDE, the following error appears intermittently:
 
 ![Network Unstable Prompt](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/10_webide_network_unstable.png)
 
@@ -19,6 +19,7 @@ Network instability causes the connection between the WebIDE client and server t
 
 - If you use a proxy or VPN, **temporarily disable it and try again** to see whether the connection is restored.
 - Try changing the network environment, such as switching from Wi-Fi to wired network, or testing with a mobile hotspot.
+- Try opening WebIDE in a different browser. Chrome is recommended.
 - If none of the steps above resolves the issue, follow the instructions in [Report an Issue](https://gitcode.com/org/cann/cannlab/docs/issue-feedback) to submit the current page URL and a screenshot of the error.
 
 ### Q2: During use, the page suddenly prompts: "WebIDE environment preparing, approximately 1-2 minutes, please wait patiently"
@@ -59,6 +60,8 @@ ps -ef | grep '[c]odearts-server'
 
 - Method 2: If **Restart** is available, save your work and restart the environment as described in Section 3.2. Once the service starts, reconnect to WebIDE.
 
+**Note:** Restarting the environment interrupts running processes. Saved data in `/mnt/workspace` and `/home` is retained, and data in non-persistent directories is cleared. Save important data to persistent directories before restarting.
+
 ### Q3: WebIDE reports an unstable network or a preempted connection
 
 **Unstable network**
@@ -71,6 +74,8 @@ ps -ef | grep '[c]odearts-server'
 **Connection preempted**
 
 ![Connection Preempted](https://raw.gitcode.com/cann/infrastructure/raw/master/docs/CANNLab/V2/images/13_webide_preempted.png)
+
+A single instance supports up to 3 WebIDE windows. If more than 3 windows are opened at the same time, this prompt appears.
 
 Check whether multiple browser windows or tabs are connected to the same environment. Save your work, close any WebIDE windows or tabs you no longer need, and click **Reconnect** in the window you want to use.
 
