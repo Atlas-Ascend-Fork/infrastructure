@@ -24,9 +24,12 @@ Refer to the [Service List](docs/services.md).
 ## Directory Structure
 
 ```text
-docs # Documents related to SIG operations, such as discussion minutes and decision history for key decisions.
-<service name> # Configuration files and usage guides for infrastructure services organized by service name for all CANN community participants.
-.agent # AI skill assets (such as CI gate troubleshooting skills for loading by CannBot and AI agents, as well as manual reading).
+docs/       # Usage documentation and configuration guides for each service, organized by service name (CANNLab, CANNBot, ci, cla, robot, SC, etc.)
+.agent/     # AI skill assets (such as CI gate troubleshooting skills for loading by CANNBot and AI agents, as well as manual reading)
+.gitcode/   # Issue/PR templates and CI pipeline (workflows) definitions
+.infra/     # Infrastructure runtime configurations (such as robot.yaml)
+config/     # Repository automation configurations (such as bot-issue-manage.yaml)
+tools/      # Auxiliary tools (such as OSSinfo_extraction)
 ```
 
 ## Repositories

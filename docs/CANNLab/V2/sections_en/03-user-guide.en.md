@@ -211,6 +211,8 @@ In addition to the CANN package, the image includes tools that streamline tasks 
 
 The environment comes with several tools to help you develop more efficiently.
 
+General upgrade steps: after connecting to the environment, search for the corresponding plugin name in the left sidebar "Extensions"; if an "Update" icon appears on the plugin, a new version has been released and can be updated on the plugin details page. To simplify future operations, it is recommended to enable "Auto Update" on the plugin details page so later plugin versions are upgraded silently.
+
 #### 3.5.4.1 Ascend C Toolkit (Operator Development Plugin)
 
 Pre-installed in the cloud development environment, providing:
@@ -227,7 +229,7 @@ Pre-installed in the cloud development environment, providing:
 
 **Upgrade Method**
 
-After connecting to the environment, search for "Ascend C Toolkit" in the left sidebar "Extensions". If an "Update" icon appears on the "Ascend C Toolkit" plugin, a new version has been released. Update the version on the plugin details page. To simplify future operations, it is recommended to enable "Auto Update" on the plugin details page so later plugin versions are upgraded silently.
+See the general upgrade instructions at the beginning of this section (search for "Ascend C Toolkit" in "Extensions").
 
 #### 3.5.4.2 PyPTO Toolkit
 
@@ -250,7 +252,7 @@ Pre-installed in the cloud development environment, a high-performance programmi
 
 **Upgrade Method**
 
-After connecting to the environment, search for "PyPTO Toolkit" in the left sidebar "Extensions". If an "Update" icon appears on the "PyPTO Toolkit" plugin, a new version has been released. Update the version on the plugin details page. To simplify future operations, it is recommended to enable "Auto Update" on the plugin details page so later plugin versions are upgraded silently.
+See the general upgrade instructions at the beginning of this section (search for "PyPTO Toolkit" in "Extensions").
 
 #### 3.5.4.3 CANNBot AI Coding Assistant
 
@@ -266,7 +268,7 @@ Use the CANNBot Toolkit extension to interact with the coding assistant through 
 
 **Updating the extension**
 
-After connecting to your environment, open the **Extensions** view in VS Code and search for `CANNBot Toolkit`. If an update is available, click **Update**. To install future updates automatically, enable **Auto Update** on the extension's details page.
+See the general upgrade instructions at the beginning of this section (search for "CANNBot Toolkit" in "Extensions").
 
 ## 3.6 Check and Upgrade Environment Drivers
 

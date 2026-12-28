@@ -24,9 +24,12 @@ CANN社区基础设施聚焦为CANN相关的开源项目提供易用，高效，
 ## 目录结构
 
 ```text
-docs # 存放SIG运作相关的文档，例如关键决策的讨论纪要以及决策历史
-<service name> # 以服务名存放着基础设施各种服务的配置信息，使用文档，供参与CANN社区的所有人使用
-.agent # AI 技能资产（门禁CI排障等技能，供 CannBot 与 AI 代理加载，也可人工阅读）
+docs/       # 各服务的使用文档与配置说明，按服务名分目录（CANNLab、CANNBot、ci、cla、robot、SC 等）
+.agent/     # AI 技能资产（门禁 CI 排障等技能，供 CANNBot 与 AI 代理加载，也可人工阅读）
+.gitcode/   # Issue/PR 模板与 CI 流水线（workflows）定义
+.infra/     # 基础设施运行配置（如 robot.yaml）
+config/     # 仓库自动化配置（如 bot-issue-manage.yaml）
+tools/      # 辅助工具集（如 OSSinfo_extraction）
 ```
 
 ## 代码仓库
