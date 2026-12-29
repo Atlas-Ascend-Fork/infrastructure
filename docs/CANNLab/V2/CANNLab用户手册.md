@@ -132,15 +132,37 @@ CANNLab 是 CANN 社区推出的提供 NPU 算力资源的一站式云开发平�
 
 **场景一：昇腾算子开发**
 
-基于预置的 CANN 环境和 Ascend C Toolkit 插件，在云端完成 Ascend C 自定义算子的开发、编译、调试与性能调优。支持标准自定义算子和 pyasc 算子的新建、编译、异常检测与性能分析。
+在创建 NPU 实例时，通过选择 `cann_9.0.0_py3.11_(A2/A3)_${version}` 和 `cann_9.1.0_py3.11_(A2/A3)_${version}` 系列模板，基于预置的 CANN 环境和 Ascend C Toolkit 插件，在云端完成 Ascend C 自定义算子的开发、编译、调试与性能调优。支持标准自定义算子和 pyasc 算子的新建、编译、异常检测与性能分析。
 
 **场景二：模型训练与推理**
 
-利用 A2/A3 NPU 算力，对轻量级大模型进行监督微调（SFT）、推理部署和模型评估。支持 1 卡和 8 卡两种规格。
+在创建 NPU 实例时，通过选择 `cann_9.0.0_py3.11_(A2/A3)_${version}` 和 `cann_9.1.0_py3.11_(A2/A3)_${version}` 系列模板或`cann_9.1.0_py3.12_A3_for_ai_open_${version}`模板，利用 A2/A3 NPU 算力，进行轻量级大模型的 SFT 微调、推理部署及模型评估。
 
-**场景三：AI 应用开发（规划中）**
+| 训练与推理方向 | 典型实践 | 参考课程与案例 |
+|:---|:---|:---|
+| **基础模型训练** | 以 MNIST 手写数字识别为例，完成数据加载、模型构建、训练与评估，并通过 SwanLab 查看训练曲线 | [MNIST 模型训练入门](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/swanlab_examples/mnist) |
+| **大模型监督微调（SFT）** | 以 Qwen3-1.7B 的 Wordle 任务为例，学习 SFT 原理、TorchTitan/FSDP 框架、数据与训练配置，完成基线训练及微调前后的推理评测 | [Wordle SFT 监督微调](https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/sft_training_pipeline) |
+| **领域模型微调** | 面向医学问答、数学解题等任务，实践全参数微调与 LoRA 参数高效微调，完成训练监控、模型保存与推理验证 | [Qwen3 医学场景微调](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/swanlab_examples/qwen3_medical_sft)、[Qwen2.5 数学解题 LoRA 微调](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/swanlab_examples/math_solver_qwen2.5_lora) |
+| **强化学习训练（RL）** | 基于 verl、vLLM-Ascend 与 GRPO 算法，开展 Wordle 多轮强化学习训练，实践奖励设计、训练指标监控、超参数调优与稳定性分析 | [Wordle 强化学习实战](https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/rl_training_pipeline) |
+| **训练性能优化** | 学习融合算子接入、Attention 与变长注意力优化、Sequence Packing，以及 FSDP、张量并行和上下文并行的通信分析，对比训练吞吐量与显存占用 | [SFT 中阶训练优化](https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/sft_training_pipeline)、[RL 中阶训练后端实践](https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/rl_training_pipeline) |
+| **大模型推理与优化** | 跑通 Qwen3-1.7B、Qwen3-8B 推理，开展 Profiling 分析、RMSNorm 融合与模型量化；在 Qwen3-8B 实践中进一步对比图执行模式和权重预取效果 | [Qwen3 大模型推理系列](https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference) |
+| **模型转换与离线推理** | 以 YOLOv13 为例，完成 ONNX 导出、ATC 编译 OM 模型、ACL C++ 推理、后处理与可视化，并开展多流性能调优 | [YOLOv13 离线推理实践](https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/yolov13_offline_inference) |
+| **多模态与生成模型推理** | 体验 LongCat-Next 的文本生成、图像理解、语音及图像生成任务；以 Sana-Video 为例，完成基线运行、Profiling 与融合优化验证 | [LongCat-Next 单卡推理](https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference/longcat_next)、[Sana-Video 推理优化](https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/model_inference_optimization/sana_video) |
 
-基于 CANNLab 云端环境，构建 RAG 检索增强生成、AI Agent 智能体编排、多模态应用等 AI 应用场景。
+**场景三：AI 应用开发**
+
+在创建 NPU 实例时，通过选择 `cann_9.1.0_py3.12_A3_for_ai_open_${version}`模板，基于 CANNLab 云端环境，进行 RAG 检索增强生成、语音与多模态交互、具身智能与机器人应用等 AI 应用场景。
+
+| 应用方向 | 典型实践 | 参考课程与案例 |
+|:---|:---|:---|
+| **RAG 知识库问答** | 将 Markdown、TXT 文档切分并向量化，构建向量索引，调用本地大模型生成带来源引用的答案，验证回答与拒答效果 | [本地 RAG 知识库实践](https://gitcode.com/cann/cann-learning-hub/blob/master/reference_practice/ai_application_development/rag_knowledge_base.ipynb) |
+| **智能视觉应用** | 开展图像分类、YOLO 目标检测与多目标跟踪，实践模型转换、推理调用、结果可视化及性能调优 | [YOLOv13 离线推理](https://gitcode.com/cann/cann-learning-hub/tree/master/reference_practice/yolov13_offline_inference)、[智能视觉系统开发](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/ai_computing_embedded_system/06_vision_dev) |
+| **语音与多模态交互** | 结合语音识别、语音合成、声音复刻、OCR 与大模型，构建语音和视觉交互应用；体验图像理解与图像生成 | [端云协同与多模态实验](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/ascend_multimodal_practice)、[LongCat-Next 多模态推理](https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/llm_inference/longcat_next) |
+| **智能体交互实践** | 以 Wordle 游戏智能体为例，实践多轮交互、环境反馈、奖励函数设计与强化学习训练，验证智能体完成任务的效果 | [Wordle 强化学习实战](https://gitcode.com/cann/cann-learning-hub/tree/master/tutorials/rl_training_pipeline) |
+| **推荐与检索应用** | 实践点击率预测、用户兴趣建模、双塔召回与向量检索，完成推荐模型训练、导出与推理验证 | [Torch-RecHub 推荐系统实战](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/torch-rechub) |
+| **垂直领域应用定制** | 基于领域数据进行模型微调，面向医学问答、数学解题等任务，完成数据准备、模型训练、推理与效果评估 | [Qwen3 医学模型微调](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/swanlab_examples/qwen3_medical_sft)、[数学解题模型微调](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/swanlab_examples/math_solver_qwen2.5_lora) |
+| **具身智能与机器人应用** | 在云端开展机械臂操作策略训练与离线验证、强化学习机器人避障及机器人仿真，并结合端侧硬件开展部署实践 | [VLA 与 LeRobot 机械臂训练](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/ascend_multimodal_practice/04_vla_lerobot)、[智能机器人系统开发](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/ai_computing_embedded_system/08_robot_dev) |
+| **AI 安全应用** | 开展勒索软件检测、加密恶意流量检测、模型后门检测与防御、人脸伪造生成与检测等实验 | [人工智能安全项目实践](https://gitcode.com/cann/cann-learning-hub/tree/master/contrib/tutorials/ai_security_nuist) |
 
 ### 1.4 基本概念
 
