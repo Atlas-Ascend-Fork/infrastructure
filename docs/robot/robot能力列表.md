@@ -3,24 +3,26 @@
 | 能力分类 | 具体功能 | 详细判定规则与逻辑 | 机器人执行动作 | 关键标签/状态 |
 | :--- | :--- | :--- | :--- | :--- |
 | **已解决管理 (Issue)** | 已解决自动识别 | 检查已关闭（Closed）的 Issue，若其关联的所有 Pull Request (PR) 均已合入（Merged），则判定为已解决。 | 自动添加 resolved 标签 | resolved |
-| **已解决管理 (Issue)** | 闲置状态标记 (Stale) | 针对带有 resolved 标签且处于 Open 状态的 Issue，若提单人超过 7 天未进一步答复。 | 发布提醒评论并添加 stale 标签，告知用户若无异议将自动关闭。 | stale |
-| **已解决管理 (Issue)** | 活跃状态恢复 | 针对带有 stale 或 resolved 标签的 Issue，若提单人在此期间重新发布了评论。 | 自动移除 stale 和 resolved 标签，将其恢复为活跃跟进状态。 | 移除 stale , resolved |
-| **生命周期维护 (Issue)** | Stale 超期关闭 | 针对已被标记为 stale & resolved 的 Issue，若在 14 天内没有任何用户回复活动。 | 自动关闭（Close）Issue，清理积压的非活跃任务。 | closed |
-| **交互闭环管理 (Issue)** | 等待回复预警 | Issue 带有 wait-feedback 标签且处于 Open 状态，负责人已回复但提单人超过 7 天未回复。 | 发布预警评论，提醒用户提供进一步信息，否则将暂时关闭 Issue。 | wait-feedback  |
+| **已解决管理 (Issue)** | 闲置状态标记 (Stale) | 针对带有 `resolved`（且无 `stale`）标签、处于 Open 状态的 Issue，若创建时间超过 7 天且近 7 天内无非机器人评论。 | 发布提醒评论并添加 `stale` 标签，告知用户若无异议将自动关闭。 | `stale` |
+| **已解决管理 (Issue)** | 活跃状态恢复 | 针对同时带有 `stale` 和 `resolved` 标签的 Issue，若提单人在最近 14 天内发布了评论。 | 自动移除 `stale` 和 `resolved` 标签，将其恢复为活跃跟进状态。 | 移除 `stale`, `resolved` |
+| **生命周期维护 (Issue)** | Stale 超期关闭 | 针对带有 `stale` 标签且处于 Open 状态的 Issue，若在最近一次 `stale` 评论后 14 天内无非机器人回复。 | 自动关闭（Close）Issue，清理积压的非活跃任务。 | `closed` |
+| **交互闭环管理 (Issue)** | 等待回复预警 | Issue 带有 `wait-feedback` 标签且处于 Open 状态，最后一条评论非提单人发出且超过 7 天。 | 发布预警评论，提醒用户提供进一步信息，否则将暂时关闭 Issue。 | `wait-feedback` |
 | **交互闭环管理 (Issue)** | 回复自动消标 | Issue 带有 wait-feedback 标签且处于 Open 状态，监测到提单人（Author）发布了最新回复。 | 自动移除 wait-feedback标签 | 移除 wait-feedback |
-| **交互闭环管理 (Issue)** | 超期自动关闭 | 在发送预警评论后，若提单人继续保持沉默超过 14 天。 | 发布结项评论并自动关闭（Close）Issue。 | closed |
+| **交互闭环管理 (Issue)** | 超期自动关闭 | Issue 带有 `wait-feedback` 标签且处于 Open 状态，最后一条评论非提单人发出且超过 14 天（若预警规则在第 7 天已发评，等效预警后再过 14 天）。 | 发布结项评论并自动关闭（Close）Issue。 | `closed` |
 | **CLA 签署检查 (PR)** | 强制检查 CLA | 用户评论 `/check-cla` | 重新检查提交者 CLA 状态，根据结果添加 `cann-cla/yes` 或 `cann-cla/no` 标签。 | `cann-cla/yes`, `cann-cla/no` |
-| **CLA 签署检查 (PR)** | 取消 CLA 标签 | 仓库管理员评论 `/cla cancel` | 强制删除 `cann-cla/yes` 标签。 | 移除 `cann-cla/yes` |
-| **持续集成 (CI) (PR)** | 触发流水线 | 用户评论 `/compile` | 触发 CodeArts 编译流水线，成功打 `ci-pipeline-passed`，失败打 `ci-pipeline-failed`。 | `ci-pipeline-passed`, `ci-pipeline-failed` |
-| **代码评审与合并 (PR)** | 评审通过/取消 | 用户评论 `/lgtm` 或 `/lgtm cancel` | 为 PR 添加或移除 `lgtm` 标签，代表代码已评审。 | `lgtm` |
-| **代码评审与合并 (PR)** | 同意合并/取消 | 用户评论 `/approve` 或 `/approve cancel` | 为 PR 添加或移除 `approved` 标签，代表合入同意。 | `approved` |
+| **CLA 签署检查 (PR)** | 取消 CLA 标签 | 仓库所属 SIG 的 maintainer/committer 评论 `/cla cancel` | 强制删除 `cann-cla/yes` 标签。 | 移除 `cann-cla/yes` |
+| **持续集成 (CI) (PR)** | 触发流水线 | 用户评论 `/compile` | 触发 CI 门禁流水线，通过打 `ci-pipeline-passed`，失败打 `ci-pipeline-failed`。 | `ci-pipeline-passed`, `ci-pipeline-failed` |
+| **代码评审与合并 (PR)** | 评审通过/取消 | 所属 SIG 的 maintainer/committer/reviewer（及配置成员）评论 `/lgtm` 或 `/lgtm cancel` | 为 PR 添加或移除 `lgtm` 标签，代表代码已评审。 | `lgtm` |
+| **代码评审与合并 (PR)** | 同意合并/取消 | 所属 SIG 的 maintainer/committer（受控目录/统一权限以对应名单为准）评论 `/approve` 或 `/approve cancel` | 为 PR 添加或移除 `approved` 标签，代表合入同意。 | `approved` |
 | **代码评审与合并 (PR)** | 检查并合并 PR | 用户评论 `/check-pr` | 检查 PR 标签是否满足条件，若满足则执行合并。 | 合并 PR |
 | **代码评审与合并 (PR)** | 单个 PR 选择合并方式 | 仓库所属 SIG 的 maintainer 评论 `/merge-method merge\|squash\|rebase\|cancel` | merge：普通合并并保留原始提交历史；squash：压缩为单个提交；rebase：变基合并；cancel：移除全部合并方式标签并回落默认合并方式。未使用该命令时默认采用 squash 合并方式；若仓库单独配置了默认合并方式，则以仓库配置为准。不绕过任何审批/CI/CLA 门禁。 | `merge/merge`, `merge/squash`, `merge/rebase` |
 | **代码评审与合并 (PR)** | 守护者审核 | 用户评论 `/merge` | 为 PR 添加 `keeper_approved` 标签。 | `keeper_approved` |
 | **代码评审与合并 (PR)** | 阻止 PR 合入 | 仓库所属 SIG 的 committer/reviewer（或仓库级 entry committer/reviewer）评论 `/reject` | 机器人拒绝合入该 PR，并评论列出发起 `/reject` 的成员，提示与其沟通确认问题是否解决，同时要求这些成员在确认后追加 `/lgtm` 或 `/approve` 解除阻止。 | 阻止合入 |
-| **通用标签管理 (Issue/PR)** | 标签增删 | 用户评论 `/kind`, `/priority`, `/sig` 等指令 | 为 Issue 或 PR 添加/移除对应的分类、优先级或 SIG 标签。 | `kind/**`, `priority/**`, `sig/**` |
-| **通用标签管理 (Issue/PR)** | 标签增删 | 用户评论 `/label add **`, `/label remove **`等指令 | 为 Issue 或 PR 添加/移除对应的指定标签。 | `/label add bug` 添加 `bug` 标签, `/label remove bug` 移除 `bug` 标签 |
+| **通用标签管理 (Issue/PR)** | 标签增删 | 用户评论 `/kind`, `/priority`, `/sig`, `/good` 等指令 | 为 Issue 或 PR 添加/移除对应的分类、优先级、SIG 或 good 标签。 | `kind/**`, `priority/**`, `sig/**`, `good/**` |
+| **通用标签管理 (Issue)** | 标签增删 | 用户评论 `/label add **`, `/label remove **` 指令（受控标签如 `Accepted` 仅限 maintainer） | 仅对 Issue 添加/移除仓库中已存在的指定标签。 | `/label add bug` 添加 `bug` 标签, `/label remove bug` 移除 `bug` 标签 |
 | **负责人管理 (Issue)** | 指派/取消负责人 | 用户评论 `/assign` 或 `/unassign` | 为 Issue 指派或取消负责人。 | 指派状态 |
+| **生命周期管理 (Issue/PR)** | 关闭/重开 | 作者或所属 SIG 的 maintainer/committer 评论 `/close` 或 `/reopen` | `/close` 关闭 Issue（需关联 PR 均已合入或关闭）或 PR，`/reopen` 重开已关闭 Issue。 | `closed` / `opened` |
+| **关联检查 (PR)** | Issue 关联检查 | 评论 `/check-issue` 或 `/remove-needs-issue`（仅部分仓库启用） | 重新校验 PR 关联 Issue 并移除 `needs-issue`（移除命令限所属 SIG 的 maintainer/committer）。 | `needs-issue` |
 
 
 ## 机器人Issue自动化处理流程图 (Workflow)
@@ -28,7 +30,7 @@
 ### Rule 1: 已解决自动识别 (触发机制：定时任务)
 ```mermaid
 graph LR
-    R1_Start(已经关闭的issue) --> R1_Check{issue里关联了pr<br/>且pr已合入<br/>状态是DONE}
+    R1_Start(已经关闭的issue) --> R1_Check{issue里关联了pr<br/>且关联pr均已合入}
     R1_Check --> R1_Action[机器人补充resolved标签]
 ```
 
@@ -36,13 +38,13 @@ graph LR
 ```mermaid
 graph LR
     R2_Start(用户提出issue) --> R2_Resolve[责任人解决并标记resolved]
-    R2_Resolve --> R2_Wait{用户无进一步回复<br/>7天}
+    R2_Resolve --> R2_Wait{创建超7天且近7天<br/>无非机器人评论}
     R2_Wait --> R2_Stale[机器人评论<br/>打stale标签]
     
-    R2_Stale --> R2_UserReply[用户回复]
+    R2_Stale --> R2_UserReply[提单人回复]
     R2_UserReply --> R2_Recover[机器人去掉stale标签<br/>及resolved标签]
     
-    R2_Stale --> R2_NoReply{无人回复<br/>14天}
+    R2_Stale --> R2_NoReply{无非机器人回复<br/>14天}
     R2_NoReply --> R2_Close[机器人关闭issue]
 ```
 
@@ -69,7 +71,7 @@ graph LR
 
 ## 规则新增与维护说明
 ### 机器人 Issue 自动处理规则
-机器人 Issue 自动处理规则（包括标签名称、超时时间、评论内容及标题打标映射）统一在 [bot-issue-manage.yaml](../../config/bot-issue-manage.yaml) 配置文件中进行维护。
+机器人 Issue 自动处理规则（包括标签名称、超时时间、评论内容）统一在 [bot-issue-manage.yaml](../../config/bot-issue-manage.yaml) 配置文件中进行维护。
 
 - **配置项说明**: 
     - **标签名称配置 (`label_***`)**:
@@ -77,10 +79,10 @@ graph LR
         - `label_stale`: 标识 Issue 进入闲置状态的标签。
         - `label_wait_feedback`: 标识正在等待 Issue 提交者反馈的标签。
     - **超时天数配置 (`***_days`)**:
-        - `resolve_to_stale_days`: 从 Issue 被打上 `resolved` 标签开始算起，到自动标记为 `stale` 之间允许的最大未更新天数。
-        - `stale_to_close_days`: 从 Issue 被打上 `stale` 标签开始算起，到机器人自动执行关闭操作之间允许的最大未更新天数。
-        - `wait_feedback_to_warn_days`: 当 Issue 带有 `wait-feedback` 标签且最后一条评论来自负责人时，到机器人发布超时预警评论之间允许的最大未更新天数。
-        - `wait_feedback_to_close_days`: 当 Issue 带有 `wait-feedback` 标签且最后一条评论来自负责人时，到机器人自动执行关闭操作之间允许的最大未更新天数。
+        - `resolve_to_stale_days`: 带有 `resolved` 标签的 Open Issue，创建超过该天数且近该天数内无非机器人评论时，自动标记为 `stale`。
+        - `stale_to_close_days`: 从机器人发布 `stale` 提示评论起算，到自动关闭 Issue 之间允许的最大无非机器人回复天数（同时作为提单人回复自动去标的回溯窗口）。
+        - `wait_feedback_to_warn_days`: 当 Issue 带有 `wait-feedback` 标签且最后一条评论非提单人发出时，到机器人发布超时预警评论之间允许的最大未回复天数。
+        - `wait_feedback_to_close_days`: 当 Issue 带有 `wait-feedback` 标签且最后一条评论非提单人发出时，到机器人自动执行关闭操作之间允许的最大未回复天数。
     - **评论模板配置 (`***_comment`)**:
         - `stale_comment`: 当 Issue 因长期未更新被标记为 `stale` 时，机器人自动发布的提示评论内容。
         - `wait_feedback_warn_comment`: 当等待用户反馈超时（达到预警天数）时，机器人发布的预警评论内容。
