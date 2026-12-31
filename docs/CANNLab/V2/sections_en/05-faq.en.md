@@ -2,7 +2,7 @@
 
 ### Q1: Insufficient resources when creating an environment
 
-**【Troubleshooting】** The current resource pool has no available resources. Try a different compute specification.
+**【Troubleshooting】** The resource pool has insufficient capacity. Choose another available specification on the **New Environment** page.
 
 ## 5.2 WebIDE Connection Issues
 
